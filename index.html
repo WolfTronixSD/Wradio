@@ -1884,6 +1884,7 @@ function play(station, feedReady) {
   });
 }
 
+let pausedAt = 0;
 function toggleStop() {
   const audio = out(); // the element you hear (Web Audio copy on iPhone)
   if (isPlaying && !audio.paused) {
@@ -1895,11 +1896,14 @@ function toggleStop() {
     document.getElementById('sigbars').classList.remove('active');
     document.getElementById('btnStop').innerHTML = '&#9654; RESUME';
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+    pausedAt = Date.now();
     ensureKeepAlive();
   } else if (!isPlaying && audio.src) {
     // Resume
     yieldedToOther = false;
     isPlaying = true;
+    // v2.73: HLS after a long pause: back to 60 s behind live instead of where it was paused
+    if (!waMode && curIdx >= 0 && isHlsUrl(audio.src) && Date.now() - pausedAt > 120000) armCushion(audio);
     audio.play().then(() => {
       document.getElementById('sigbars').classList.add('active');
       document.getElementById('btnStop').innerHTML = '&#9632; STOP';

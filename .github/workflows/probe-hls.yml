@@ -7,9 +7,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps webkit
-      - run: sudo apt-get install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-good gstreamer1.0-libav >/dev/null 2>&1 || true
+      - run: npm i --no-save playwright@latest && npx playwright install --with-deps chromium && npx playwright --version
       - run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
           sleep 1
-          node scripts/carplay_check.mjs
+          node scripts/carplay_check.mjs chromium
