@@ -1,0 +1,28 @@
+name: Probe HLS
+on:
+  push:
+    branches: [probe-hls]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >
+          python3 scripts/probe_hls.py --url
+          https://swr-radio.ard-mcdn.de/swr/radio/swr3/hls/master.m3u8
+          https://swr-radio.ard-mcdn.de/swr/radio/swr1bw/hls/master.m3u8
+          https://wdr-radio.ard-mcdn.de/wdr/radio/1live/hls/master.m3u8
+          https://wdr-radio.ard-mcdn.de/wdr/radio/wdr5/hls/master.m3u8
+          https://br-radio.ard-mcdn.de/br/radio/b3/hls/master.m3u8
+          https://br-radio.ard-mcdn.de/br/radio/b1obb/hls/96/seglist.m3u8
+          https://br-radio.ard-mcdn.de/br/radio/b1obb/hls/master.m3u8
+          https://ndr-radio.ard-mcdn.de/ndr/radio/ndr2nds/hls/master.m3u8
+          https://ndr-radio.ard-mcdn.de/ndr/radio/ndrinfonds/hls/master.m3u8
+          https://ndr-radio.ard-mcdn.de/ndr/radio/ndrinfo/hls/master.m3u8
+          https://hlshr3.akamaized.net/hls/live/2016536/hr3rheinmain/master.m3u8
+          https://hr-radio.ard-mcdn.de/hr/radio/hr3/hls/master.m3u8
+          https://hr-radio.ard-mcdn.de/hr/radio/hrinfo/hls/master.m3u8
+          https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8
+          https://stream.regenbogen.de/2010er/hls/
+          https://stream.antenne.de/antenne/stream/hls
+      - run: python3 scripts/probe_hls.py "181.FM Awesome 80s" "Heart 80s" "Antenne Bayern" "Antenne 80er" "FFH 80er" "Rock Antenne" "bigFM Workout" "Deutschlandfunk" "NDR Info" "hr-info" "hr3" "NPR" "RFI English" "Radio Regenbogen" "Nostalgie" "Made in 80" "SWR1" "SWR3" "1LIVE" "Bayern 1" "WDR 5" "BBC World Service" "Technolovers" "Ladies First"
