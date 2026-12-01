@@ -1,7 +1,7 @@
 name: Probe HLS
 on:
   push:
-    branches: [probe-hls]
+    branches: [probe-carplay]
 jobs:
   probe:
     runs-on: ubuntu-latest
