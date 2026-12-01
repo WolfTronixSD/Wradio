@@ -16,7 +16,7 @@ page.on('console', m => { const t = m.text(); if (/HLS|KeepAlive|Audio|Watchdog/
 await page.goto('http://localhost:8000/index.html');
 await page.waitForTimeout(2000);
 console.log('canPlay m3u8:', await page.evaluate(() => document.createElement('audio').canPlayType('application/vnd.apple.mpegurl')), 'IS_IOS', await page.evaluate(() => IS_IOS));
-for (const n of (process.argv[2] === 'chromium' ? [5, 26, 37, 41] : [5, 2])) {
+for (const n of (process.argv[2] === 'chromium' ? [5, 41] : [5, 2])) {
   await page.locator('#stn-' + n).first().scrollIntoViewIfNeeded().catch(() => {});
   await page.locator('#stn-' + n).first().click({ timeout: 5000 }).catch(e => console.log('click fail', e.message));
   for (const t of [8, 25, 45]) {
@@ -25,7 +25,7 @@ for (const n of (process.argv[2] === 'chromium' ? [5, 26, 37, 41] : [5, 2])) {
       const a = out(); const sk = a.seekable, bf = a.buffered;
       return { st: STATIONS[curIdx]?.name, src: a.src.slice(0, 70), rs: a.readyState, paused: a.paused, t: +a.currentTime.toFixed(1),
         seek: sk.length ? [+sk.start(0).toFixed(0), +sk.end(sk.length - 1).toFixed(0)] : null,
-        ahead: bf.length ? +(bf.end(bf.length - 1) - a.currentTime).toFixed(1) : null, hlsLag, diag: document.getElementById('npDiag').textContent,
+        ahead: bf.length ? +(bf.end(bf.length - 1) - a.currentTime).toFixed(1) : null, hlsLag, hid: document.hidden, vis: document.visibilityState, wd: !!bufferWatchdog, rt: !!reconnectTimer, ip: isPlaying, dbuf: diag.buf, diag: document.getElementById('npDiag').textContent,
         meta: document.getElementById('npMeta').textContent, ac: { ...__ac }, ka: !!keepAliveCtx, err: a.error && a.error.code };
     });
     console.log(`#${n} @${t}s`, JSON.stringify(s));
