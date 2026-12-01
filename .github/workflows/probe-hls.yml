@@ -6,15 +6,10 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps webkit
+      - run: sudo apt-get install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-good gstreamer1.0-libav >/dev/null 2>&1 || true
       - run: |
-          UA="AppleCoreMedia/1.0.0.22A3354 (iPhone; U; CPU OS 18_0 like Mac OS X; en_us)"
-          for u in https://swr-radio.ard-mcdn.de/swr/radio/swr3/hls/96/seglist.m3u8 https://hlshr3.akamaized.net/hls/live/2016536/hr3rheinmain/96/seglist.m3u8 https://br-radio.ard-mcdn.de/br/radio/b3/hls/96/seglist.m3u8; do
-            for q in "_HLS_skip=YES" "_HLS_skip=v2"; do
-              echo "== $u?$q"
-              curl -s -A "$UA" -H "Accept-Encoding: gzip" --compressed -w "\n__SIZE %{size_download} %{http_code}\n" "$u?$q" > /tmp/p.txt
-              grep -c EXTINF /tmp/p.txt; grep "SKIP\|__SIZE\|MEDIA-SEQUENCE" /tmp/p.txt
-              curl -s -o /dev/null -A "$UA" -H "Accept-Encoding: gzip" -w "gzip bytes on wire: %{size_download}\n" "$u?$q"
-            done
-          done
-          echo "== master tags"; curl -s https://swr-radio.ard-mcdn.de/swr/radio/swr3/hls/master.m3u8
-          echo "== swr3 96 seglist timing check (playlist age)"; for i in 1 2 3; do curl -s https://swr-radio.ard-mcdn.de/swr/radio/swr3/hls/96/seglist.m3u8 | grep MEDIA-SEQ; sleep 3; done
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 1
+          node scripts/carplay_check.mjs
