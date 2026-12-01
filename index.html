@@ -15,7 +15,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.72</title>
+<title>WRadio v2.73</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -398,7 +398,7 @@ body.vid-open{overflow:hidden}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.72</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.73</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -592,11 +592,19 @@ body.vid-open{overflow:hidden}
 <!-- INFO -->
 <div class="panel" id="panel-info">
   <div class="card">
+    <div class="card-title">CARPLAY BACKUP</div>
+    <div style="font-family:var(--mono);font-size:0.7em;color:var(--muted);line-height:1.6em;margin-bottom:8px">
+      All WRadio stations as a playlist file for a native CarPlay radio app (for example the free Zanoza app: import the file there).
+      Uses the same sturdy streams as WRadio.
+    </div>
+    <button class="btn-full btn-set" onclick="exportM3U()">📲 Save station list (M3U)</button>
+  </div>
+  <div class="card">
     <div class="card-title">ABOUT</div>
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.72 <span style="color:var(--muted);font-size:0.85em" data-at="2026-10-23T16:50:00Z">2026-10-23</span></span>
+        <span style="color:var(--accent)">v2.73 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-01T17:30:00Z">2026-12-01</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -612,6 +620,15 @@ body.vid-open{overflow:hidden}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.73 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-01T17:30:00Z">2026-12-01</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        CarPlay stutter fix, round 3: the iPhone no longer keeps a hidden Web Audio "engine" next to the radio. That engine made wireless CarPlay stutter, even while paused<br>
+        German ARD stations (SWR1, SWR3, 1LIVE, Bayern 1, Bayern 3, NDR 2, hr3, WDR 5, NDR Info, hr-info) play 60 s behind live, so a full minute of audio is on the phone: dead spots and tunnels no longer cut out. Song text is delayed to match<br>
+        HLS now also for NPR News, NDR Info and hr-info<br>
+        🛡 under the station shows how many seconds of audio are on the phone<br>
+        New CARPLAY BACKUP card: save all stations as a playlist for a native CarPlay radio app
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.72 <span style="color:var(--muted);font-size:0.85em" data-at="2026-10-23T16:50:00Z">2026-10-23</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1025,11 +1042,15 @@ body.vid-open{overflow:hidden}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.72  (2026-10-23)
+//  Version : v2.73  (2026-12-01)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.73 - CarPlay round 3: iOS closes every AudioContext while playing (keep-alive, MP3 gain; Apple forum 828298: a live
+//          WebKit AudioContext stutters wireless CarPlay), HLS starts HLS_LAG=60 s behind live (armCushion) + RDS delayed,
+//          hardReconnect swaps src in one step, RDS only updates metadata (nowPlayingMeta + artwork), hidden clock skips DOM,
+//          HLS for 37/39/41, buffer seconds in npDiag, exportM3U() CarPlay backup card
 //  v2.72 - German: 49 Regenbogen 2010er, 50 Regenbogen Nur die Musik, 51 Regenbogen Unplugged (stream.regenbogen.de, aac-64 as sturdy), 52 Radio Ladies First (laut.fm)
 //  v2.71 - Podcasts section: 47 Joe Rogan Experience, 48 Extreme Health Radio (feed:, newest episode; feedRelay: via Netlify /api/feed)
 //  v2.70 - Video for 45-46: video: feed field, WATCH button, #vidBox overlay (radio pauses)
@@ -1220,11 +1241,11 @@ const STATIONS = [
   // --- ATC San Diego (KMYF = Montgomery Field) ---
   // News (v2.56): public broadcasters, tested from GitHub's servers
   {n:36, name:"BBC World Service",    url:"https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",                cat:"world", hls:"https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8"},
-  {n:37, name:"NPR News",             url:"https://npr-ice.streamguys1.com/live.mp3",                               cat:"world"},
+  {n:37, name:"NPR News",             url:"https://npr-ice.streamguys1.com/live.mp3",                               cat:"world", hls:"https://npr-hls.streamguys1.com/npr/live.aac/playlist.m3u8"},
   {n:38, name:"RFI English",          url:"https://rfienanglais64k.ice.infomaniak.ch/rfienanglais-64.mp3",          cat:"world"},
-  {n:39, name:"NDR Info",             url:"https://icecast.ndr.de/ndr/ndrinfo/niedersachsen/mp3/128/stream.mp3",   cat:"denews"},
+  {n:39, name:"NDR Info",             url:"https://icecast.ndr.de/ndr/ndrinfo/niedersachsen/mp3/128/stream.mp3",   cat:"denews", hls:"https://ndr-radio.ard-mcdn.de/ndr/radio/ndrinfo/hls/master.m3u8"},
   {n:40, name:"WDR 5",                url:"https://wdr-wdr5-live.icecast.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3", cat:"denews", hls:"https://wdr-radio.ard-mcdn.de/wdr/radio/wdr5/hls/master.m3u8"},
-  {n:41, name:"hr-info",              url:"https://dispatcher.rndfnk.com/hr/hrinfo/live/mp3/high",                 cat:"denews"},
+  {n:41, name:"hr-info",              url:"https://dispatcher.rndfnk.com/hr/hrinfo/live/mp3/high",                 cat:"denews", hls:"https://hr-radio.ard-mcdn.de/hr/radio/hrinfo/hls/master.m3u8"},
   // On demand (v2.69): url is filled with the newest episode from the podcast feed
   {n:45, name:"tagesschau 20 Uhr",    url:"", feed:"https://www.tagesschau.de/multimedia/sendung/tagesschau_20_uhr/podcast-ts2000-audio-100~podcast.xml", video:"https://www.tagesschau.de/multimedia/sendung/tagesschau_20_uhr/podcast-ts2000-video-100~podcast.xml", cat:"denews", rds:false},
   {n:46, name:"tagesschau 100 Sek.",  url:"", feed:"https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml", video:"https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-video-100~podcast.xml", cat:"denews", rds:false},
@@ -1315,9 +1336,18 @@ const audio = document.getElementById('audio');
 // extra element through Web Audio (a gain node = the slider). Live radio never goes through it
 // (WebKit gives Web Audio only silence for live streams). Screen off: the MP3 moves back to the
 // plain element at the same spot, so it keeps playing on the lock screen.
-const audioMp3 = document.createElement('audio');
-audioMp3.setAttribute('playsinline', ''); audioMp3.preload = 'auto'; audioMp3.style.display = 'none';
-document.body.appendChild(audioMp3);
+// v2.73: the Web Audio part is closed (not just suspended) when the screen goes off, so no
+// context exists next to CarPlay. A closed context can't be reused and the element stays tied
+// to it, so a fresh element replaces it; AUDIBLE re-adds the event handlers to the new one.
+const AUDIBLE = [];   // [type, fn] pairs from onAudible(), for elements made later
+function makeMp3El() {
+  const el = document.createElement('audio');
+  el.setAttribute('playsinline', ''); el.preload = 'auto'; el.style.display = 'none';
+  document.body.appendChild(el);
+  AUDIBLE.forEach(([type, fn]) => hookAudible(el, type, fn));
+  return el;
+}
+let audioMp3 = makeMp3El();
 let mp3Routed = false, mp3Ctx = null, mp3Gain = null;
 let curIdx    = -1;      // index into STATIONS array (-1 = nothing playing)
 let vizMode   = 'fft';
@@ -1374,12 +1404,20 @@ function startAt(el, url, t, play) {
   if (play) return el.play();
   return Promise.resolve();
 }
+function mp3Teardown() {   // v2.73: no Web Audio left behind (CarPlay)
+  if (!mp3Ctx) return;
+  try { mp3Ctx.close().catch(()=>{}); } catch(e) {}
+  mp3Ctx = null; mp3Gain = null;
+  const old = audioMp3;
+  try { old.pause(); old.removeAttribute('src'); old.load(); old.remove(); } catch(e) {}
+  audioMp3 = makeMp3El();
+}
 function mp3ToPlain() {
-  if (!mp3Routed) return;
+  if (!mp3Routed) { if (IS_IOS) mp3Teardown(); return; }
   const t = audioMp3.currentTime, was = !audioMp3.paused;
   setMp3Routed(false);       // first, so the pause below isn't seen as an interruption
   audioMp3.pause();
-  if (mp3Ctx) mp3Ctx.suspend().catch(()=>{});
+  if (IS_IOS) mp3Teardown(); else if (mp3Ctx) mp3Ctx.suspend().catch(()=>{});
   if (mp3CurIdx < 0 || !mp3Tracks[mp3CurIdx]) return;
   audio.removeAttribute('crossorigin');
   startAt(audio, mp3Tracks[mp3CurIdx].url, t, was).catch(e => console.warn('[MP3 vol] plain handover failed:', e.message));
@@ -1395,7 +1433,7 @@ function mp3ToRouted() {
 function mp3Release() {   // radio or stop: the MP3 path goes quiet
   if (mp3Routed) { setMp3Routed(false); audioMp3.pause(); }
   if (audioMp3.src) { audioMp3.removeAttribute('src'); audioMp3.load(); }
-  if (mp3Ctx && mp3Ctx.state === 'running') mp3Ctx.suspend().catch(()=>{});
+  if (IS_IOS) mp3Teardown(); else if (mp3Ctx && mp3Ctx.state === 'running') mp3Ctx.suspend().catch(()=>{});
 }
 let yieldedToOther = false; // v2.61: another app took the sound, WRadio waits for RESUME
 function userPausedNow() { return (document.getElementById('btnStop')?.innerHTML || '').includes('RESUME'); }
@@ -1721,6 +1759,11 @@ function buildUI() {
 // ============================================================
 function tickClock() {
   const now = new Date();
+  if (document.hidden) { // v2.73: nothing to draw on the lock screen / in CarPlay, just the checks
+    checkSleepTimer();
+    if (alarmActive) checkAlarmFire(now, String(now.getHours()).padStart(2,'0'), String(now.getMinutes()).padStart(2,'0'), String(now.getSeconds()).padStart(2,'0'));
+    return;
+  }
   // Local time with timezone label
   const hh = String(now.getHours()).padStart(2,'0');
   const mm = String(now.getMinutes()).padStart(2,'0');
@@ -1820,6 +1863,7 @@ function play(station, feedReady) {
     audio.removeAttribute('crossorigin');
     audio.preload = 'auto'; // buffer aggressively — helps CarPlay wireless
     audio.src = directUrl(station);
+    armCushion(audio);
   }
 
   el.play().then(() => {
@@ -1840,6 +1884,7 @@ function play(station, feedReady) {
   });
 }
 
+let pausedAt = 0;
 function toggleStop() {
   const audio = out(); // the element you hear (Web Audio copy on iPhone)
   if (isPlaying && !audio.paused) {
@@ -1851,10 +1896,14 @@ function toggleStop() {
     document.getElementById('sigbars').classList.remove('active');
     document.getElementById('btnStop').innerHTML = '&#9654; RESUME';
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+    pausedAt = Date.now();
+    ensureKeepAlive();
   } else if (!isPlaying && audio.src) {
     // Resume
     yieldedToOther = false;
     isPlaying = true;
+    // v2.73: HLS after a long pause: back to 60 s behind live instead of where it was paused
+    if (!waMode && curIdx >= 0 && isHlsUrl(audio.src) && Date.now() - pausedAt > 120000) armCushion(audio);
     audio.play().then(() => {
       document.getElementById('sigbars').classList.add('active');
       document.getElementById('btnStop').innerHTML = '&#9632; STOP';
@@ -1864,7 +1913,7 @@ function toggleStop() {
     }).catch(() => {
       isPlaying = false;
       // Stale stream — reload
-      if (curIdx >= 0) { if (waMode) audio.crossOrigin = 'anonymous'; audio.src = waMode ? STATIONS[curIdx].url : directUrl(STATIONS[curIdx]); audio.play().catch(()=>{}); }
+      if (curIdx >= 0) { if (waMode) audio.crossOrigin = 'anonymous'; audio.src = waMode ? STATIONS[curIdx].url : directUrl(STATIONS[curIdx]); if (!waMode) armCushion(audio); audio.play().catch(()=>{}); }
     });
   } else {
     stopPlay();
@@ -1894,6 +1943,7 @@ function stopPlay() {
   document.getElementById('seekRow').style.display = 'none';
   document.getElementById('seekSlider').value = 0;
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+  ensureKeepAlive(); // wake-up alarm set: keep the app awake now that nothing plays
 }
 
 function setVolume(v) {
@@ -2011,6 +2061,32 @@ function directUrl(st) {
   return st.hls;
 }
 function isStationUrl(st, url) { return !!st && (url === st.url || url === st.hls); }
+
+// v2.73 HLS cushion: a live stream only gives the phone as much audio as exists ahead of the playing
+// spot. At the live edge that is ~12 s, so a dead spot on the road longer than that is heard as a dropout.
+// The ARD HLS streams keep 5 hours of audio online, so WRadio starts 60 s behind live: the phone then
+// pulls a full minute ahead and plays through dead spots, tunnels and cell handovers without a gap.
+// Streams with a short window (BBC, NPR) stay at the live edge. RDS text is delayed to match.
+const HLS_LAG = 60;
+let hlsLag = 0;   // seconds the current station plays behind live
+function isHlsUrl(u) { return /\.m3u8(\?|$)/i.test(u || ''); }
+function armCushion(el) {
+  hlsLag = 0;
+  const url = el.src;
+  if (!isHlsUrl(url)) return;
+  let done = false;
+  const tryIt = () => {
+    if (done || el.src !== url) return;
+    const s = el.seekable;
+    if (!s || !s.length) return;
+    const end = s.end(s.length - 1), start = s.start(0);
+    done = true;
+    if (!isFinite(end) || end - start < HLS_LAG + 30) return;   // short live window: stay live
+    try { el.currentTime = end - HLS_LAG; hlsLag = HLS_LAG; console.log('[HLS] playing', HLS_LAG, 's behind live'); } catch (e) {}
+  };
+  ['loadedmetadata', 'durationchange', 'canplay', 'playing'].forEach(t => el.addEventListener(t, tryIt, { once: true }));
+  tryIt(); setTimeout(tryIt, 2000); setTimeout(tryIt, 5000);
+}
 
 // ── On-demand news (v2.69): tagesschau 20 Uhr and tagesschau in 100 Sekunden ──
 // These are podcast feeds, not live streams. The newest episode's MP3 becomes the station's url.
@@ -2181,6 +2257,7 @@ function toDirectNow() {
   audio.removeAttribute('crossorigin');
   audio.preload = 'auto';
   audio.src = url;
+  armCushion(audio);
   audio.play().then(() => {
     if (curIdx < 0 || !isStationUrl(STATIONS[curIdx], url)) return;
     waMode = false;
@@ -2885,6 +2962,7 @@ function eggStart() {
   document.getElementById('eggCountdown').className = 'countdown';
   document.getElementById('eggCountdown').style.color = 'var(--green)';
   eggInterval = setInterval(eggTick, 250);
+  ensureKeepAlive(); // v2.73: on iPhone the beeper's context is only made while the timer runs (this tap)
   eggTick();
 }
 
@@ -3291,8 +3369,8 @@ let bufferWatchdog  = null;
 // Dropout counter shown under the station name, so a stutter in the car can be told
 // apart: "waits" = the stream ran out of data (network), "restarts" = the app reconnected,
 // "pauses" = iPhone/CarPlay paused the audio (Siri, navigation, calls).
-const diag = { waits: 0, restarts: 0, pauses: 0, started: false };
-function resetDiag() { diag.waits = diag.restarts = diag.pauses = 0; diag.started = false; showDiag(); }
+const diag = { waits: 0, restarts: 0, pauses: 0, started: false, buf: null };
+function resetDiag() { diag.waits = diag.restarts = diag.pauses = 0; diag.started = false; diag.buf = null; showDiag(); }
 function bumpDiag(k) { diag[k]++; showDiag(); }
 function showDiag() {
   const el = document.getElementById('npDiag');
@@ -3301,8 +3379,10 @@ function showDiag() {
   if (diag.waits) parts.push(diag.waits + '× buffering');
   if (diag.restarts) parts.push(diag.restarts + '× reconnect');
   if (diag.pauses) parts.push(diag.pauses + '× paused by phone');
-  el.textContent = parts.length ? '⚠ ' + parts.join(' · ') : '';
-  el.style.display = parts.length ? '' : 'none';
+  // v2.73: seconds of audio already on the phone (what carries playback through a dead spot)
+  const buf = isPlaying && diag.buf != null ? '🛡 ' + diag.buf + ' s buffer' : '';
+  el.textContent = [buf, parts.length ? '⚠ ' + parts.join(' · ') : ''].filter(Boolean).join('   ');
+  el.style.display = el.textContent ? '' : 'none';
 }
 
 function hardReconnect(reason) {
@@ -3324,12 +3404,12 @@ function hardReconnect(reason) {
     const url = waMode ? STATIONS[curIdx].url : directUrl(STATIONS[curIdx]);
     const audio = out();   // reconnect whichever element you hear
     const resumeAt = STATIONS[curIdx].feed ? audio.currentTime : 0; // episodes carry on where they were
-    audio.pause();
-    audio.src = '';
-    audio.load();          // reset internal state fully
+    // v2.73: new src in one step. Setting src resets the element by itself; the old src=''/load()
+    // left a moment with nothing playing, in which a locked iPhone may put the app to sleep.
     audio.preload = 'auto'; // tell browser to buffer aggressively
     if (waMode) audio.crossOrigin = 'anonymous';
     audio.src = url;
+    if (!waMode && !STATIONS[curIdx].feed) armCushion(audio);
     if (resumeAt > 1) audio.addEventListener('loadedmetadata', () => { try { audio.currentTime = resumeAt; } catch(e) {} }, { once: true });
     // Play immediately — no artificial delay
     // preload=auto gives CarPlay the buffer it needs before consuming
@@ -3370,6 +3450,8 @@ function startBufferWatchdog() {
     // (can't force reconnect here as it would cause infinite loop)
     if (audio.buffered.length > 0) {
       const bufferedAhead = audio.buffered.end(audio.buffered.length - 1) - audio.currentTime;
+      const b = Math.max(0, Math.round(bufferedAhead));
+      if (!document.hidden && curIdx >= 0 && !STATIONS[curIdx].feed && b !== diag.buf) { diag.buf = b; showDiag(); }
       if (bufferedAhead < 0.5 && audio.readyState < 4) {
         document.getElementById('sigbars').classList.remove('active');
       }
@@ -3377,8 +3459,10 @@ function startBufferWatchdog() {
   }, 2000);
 }
 
+function hookAudible(el, type, fn) { el.addEventListener(type, e => { if (e.target === out()) fn(e); }); }
 function onAudible(type, fn) {
-  [audio, audioFFT, audioMp3].forEach(el => el.addEventListener(type, e => { if (e.target === out()) fn(e); }));
+  AUDIBLE.push([type, fn]);
+  [audio, audioFFT, audioMp3].forEach(el => hookAudible(el, type, fn));
 }
 
 onAudible('waiting', () => {
@@ -3433,14 +3517,20 @@ audio.addEventListener('emptied', () => {
 // Declare frozenCount at module scope so watchdog can reset it
 let frozenCount = 0;
 
+// v2.73: song text changes only touch the title/artist shown on the lock screen and in CarPlay.
+// Re-registering every button and clearing the position each time (as before) is left to station starts.
+const NP_ART = [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }];
+function nowPlayingMeta(name, artist) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: name, artist: artist || (mp3CurIdx >= 0 ? 'Local MP3' : 'Live Radio'), album: 'WolfTronix Radio', artwork: NP_ART });
+  } catch (e) {}
+}
 function updateMediaSession(name, artist) {
   if (!('mediaSession' in navigator)) return;
   // Full metadata — artist/album tells iOS this is music, not just a webpage
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title:  name,
-    artist: artist || (mp3CurIdx >= 0 ? 'Local MP3' : 'Live Radio'),
-    album:  'WolfTronix Radio'
-  });
+  nowPlayingMeta(name, artist);
   // Playback state — required for iOS to show lock screen controls
   navigator.mediaSession.playbackState = 'playing';
 
@@ -3484,6 +3574,28 @@ function updateMediaSession(name, artist) {
 // ============================================================
 //  TOAST
 // ============================================================
+// v2.73 CarPlay backup: every live station as an M3U playlist (native radio apps import it)
+function exportM3U() {
+  const lines = ['#EXTM3U'];
+  STATIONS.forEach(st => {
+    if (!st.url || st.feed) return;              // on-demand episodes change daily
+    lines.push('#EXTINF:-1,' + st.name, st.hls || st.url);
+  });
+  const text = lines.join('\n') + '\n';
+  const file = new File([text], 'WRadio.m3u', { type: 'audio/x-mpegurl' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'WRadio stations' }).catch(() => {});
+      return;
+    }
+  } catch (e) {}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = 'WRadio.m3u';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  showToast('WRadio.m3u saved (Files › Downloads)', 'ok');
+}
+
 function showToast(msg, type) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -3829,27 +3941,41 @@ function startKeepAlive() {
   } catch(e) { console.warn('[KeepAlive]', e.message); }
 }
 
-// iPhone/CarPlay: a second running audio source (this silent loop) mixed in next to the
-// stream made iOS keep re-routing the audio, heard as stutter in CarPlay. The playing
-// stream keeps the audio session alive by itself, so on iOS the loop is paused while a
-// station or MP3 plays fine, and runs again while buffering, paused, or for the
-// egg timer / alarm (which beep through this context).
+// v2.73 iPhone/CarPlay: NO Web Audio context at all while a station or MP3 plays.
+// A WebKit AudioContext that merely exists (even suspended) next to the stream makes wireless
+// CarPlay stutter and drop out; it even breaks other apps' CarPlay audio (Apple developer
+// forum thread 828298). v2.50 only suspended this loop and woke it up on every buffering
+// moment, so each little network dip also re-routed the CarPlay audio. Now on iPhone the
+// context is closed (gone) whenever WRadio plays sound, and only made for the egg timer,
+// or for the wake-up alarm while nothing plays (with an alarm set it sleeps during the radio
+// instead of closing: alarm nights aren't CarPlay drives). The playing <audio> element keeps
+// the app alive in the background by itself.
 function keepAliveNeeded() {
+  if (IS_IOS) return !!(eggInterval || eggBeeping || (alarmActive && !isPlaying));
   if (alarmActive || eggBeeping || eggInterval) return true;
   if (yieldedToOther) return false; // another app has the sound; don't grab it back
-  if (!IS_IOS) return true;
-  const el = out();
-  return !(isPlaying && !el.paused && el.readyState >= 3);
+  return true;
 }
 
 function ensureKeepAlive() {
-  if (!keepAliveCtx) startKeepAlive(); // made during a tap so iOS allows it later
+  if (!keepAliveCtx && keepAliveNeeded()) startKeepAlive(); // made during a tap so iOS allows it later
   syncKeepAlive();
+}
+
+function closeKeepAlive() {
+  if (!keepAliveCtx) return;
+  try { keepAliveNode && keepAliveNode.stop(); } catch(e) {}
+  try { keepAliveCtx.close().catch(()=>{}); } catch(e) {}
+  keepAliveCtx = null; keepAliveNode = null;
+  console.log('[KeepAlive] Closed');
 }
 
 function syncKeepAlive() {
   if (!keepAliveCtx) return;
   const want = keepAliveNeeded();
+  // iPhone: closed, except while a wake-up alarm is set: then it only sleeps during the radio, so it can
+  // wake up without a tap when a sleep timer ends the radio and keep the app awake until the alarm
+  if (IS_IOS && !want && !alarmActive) { closeKeepAlive(); return; }
   if (want && keepAliveCtx.state === 'suspended') keepAliveCtx.resume().catch(()=>{});
   else if (!want && keepAliveCtx.state === 'running') keepAliveCtx.suspend().catch(()=>{});
 }
@@ -3875,7 +4001,8 @@ document.addEventListener('visibilitychange', () => {
   }
   // iPhone: back to Web Audio for the volume slider and the real visualizer
   if (IS_IOS && !waMode) toRoutedNow();
-  if (IS_IOS && mp3CurIdx >= 0) mp3ToRouted(); // MP3 volume slider back
+  // MP3 volume slider back: a new context needs a tap on iPhone, so on the next tap anywhere
+  if (IS_IOS && mp3CurIdx >= 0 && !mp3Routed) document.addEventListener('touchend', () => mp3ToRouted(), { once: true });
   // Resume FFT clone too
   if (!IS_IOS && isPlaying && audioFFT.src && audioFFT.paused) {
     audioFFT.play().catch(()=>{});
@@ -3913,7 +4040,7 @@ function yieldToOtherApp() {
 //  cut the audio. If the relay is down, Icecast status pages are the only backup. Shown under the
 //  station name and on the lock screen / CarPlay. Stations that offer neither show nothing.
 // ============================================================
-const RDS = { timer: 0, ctl: null, gen: 0, text: '', how: {} };
+const RDS = { timer: 0, ctl: null, gen: 0, text: '', last: '', how: {} };
 function rdsShow(t) {
   const el = document.getElementById('npRds');
   if (!el) return;
@@ -3926,10 +4053,10 @@ function rdsShow(t) {
     const over = sp.scrollWidth - el.clientWidth;
     if (over > 4) { el.style.setProperty('--rds-shift', -over - 16 + 'px'); el.style.setProperty('--rds-time', Math.max(6, over / 25) + 's'); el.classList.add('scroll'); }
   });
-  if (curIdx >= 0 && isPlaying) updateMediaSession(t || STATIONS[curIdx].name, t ? STATIONS[curIdx].name : undefined);
+  if (curIdx >= 0 && isPlaying) nowPlayingMeta(t || STATIONS[curIdx].name, t ? STATIONS[curIdx].name : undefined);
 }
 function rdsStop() {
-  RDS.gen++;
+  RDS.gen++; RDS.last = '';
   clearTimeout(RDS.timer); RDS.timer = 0;
   try { RDS.ctl && RDS.ctl.abort(); } catch(e) {}
   RDS.ctl = null;
@@ -3944,7 +4071,11 @@ function rdsStart(station) {
     let t = null;
     t = await rdsRead(station).catch(() => null);
     if (gen !== RDS.gen) return;
-    if (t !== null && t !== RDS.text) rdsShow(t);
+    if (t !== null && t !== RDS.last) {
+      RDS.last = t;
+      const show = () => { if (gen === RDS.gen) rdsShow(t); };
+      if (hlsLag) setTimeout(show, hlsLag * 1000); else show(); // v2.73: what you hear is hlsLag s old
+    }
     if (RDS.how[station.n] === 'none') return; // nothing to read for this station
     RDS.timer = setTimeout(tick, 30000);
   };
