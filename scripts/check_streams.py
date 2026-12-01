@@ -23,7 +23,7 @@ def probe(url):
     out = subprocess.run(
         ["curl", "-sS", "-L", "--max-time", "6", "-H", f"Origin: {ORIGIN}", "-H", "Icy-MetaData: 0", "-A", UA,
          "-D", "-", "-o", "/dev/null", "-w", "\n__BYTES__%{size_download} __CODE__%{http_code} __URL__%{url_effective}", url],
-        capture_output=True, text=True)
+        capture_output=True, text=True, errors="replace")
     text = out.stdout
     code = re.search(r"__CODE__(\d+)", text)
     size = re.search(r"__BYTES__(\d+)", text)
@@ -63,7 +63,7 @@ for n, name, feed, relay in re.findall(r'\{n:\s*(\d+),\s*name:"([^"]+)",\s*url:"
     # feedRelay: the page reads this feed through the Netlify relay, so check the relay's answer instead
     src = RELAY + urllib.parse.quote(feed, safe="") if relay else feed
     xml = subprocess.run(["curl", "-sS", "-L", "--max-time", "12", "-H", f"Origin: {ORIGIN}", "-A", UA, "-D", "-", src],
-                         capture_output=True, text=True).stdout
+                         capture_output=True, text=True, errors="replace").stdout
     cors = re.search(r"^access-control-allow-origin:\s*(\*|" + re.escape(ORIGIN) + r")", xml, re.M | re.I)
     ep = re.search(r'<enclosure[^>]*url="([^"]+)"', xml) or re.search(r'"url":\s*"([^"]+)"', xml)
     r = probe(ep.group(1)) if ep else {"code": "000", "bytes": 0, "type": "-"}
