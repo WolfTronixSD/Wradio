@@ -2298,7 +2298,10 @@ function toRoutedNow() {
 //  - your MP3s: the whole file is decoded once and followed by its play position
 // It only runs while the visualizer is on screen; locked phone / CarPlay = fully off.
 // The draw code sees it as a normal AnalyserNode (fftSize 2048, same dB scale and smoothing).
-const RV = { key: '', gen: 0, ctl: null, kind: '', chunks: [], off: null, offs: [], dSm: null, seg: null,
+// when the player's own connection delivered sound (its play position 0)
+const rvConnect = { t: 0, src: '' };
+['loadeddata'].forEach(t => document.getElementById('audio').addEventListener(t, e => { rvConnect.t = performance.now(); rvConnect.src = e.target.src; }));
+const RV = { key: '', gen: 0, ctl: null, kind: '', chunks: [], off: null, offs: [], dSm: null, seg: null, burst: null, first: null, mode: '',
              state: 'off', bad: new Set(), timer: 0, ctx: null, frameT: -1 };
 const RV_SR = 22050, RV_N = 2048;
 
@@ -2388,11 +2391,18 @@ function rvNow() {
     const s = el.seekable; if (!RV.seg || !s.length) return NaN;
     return RV.seg.liveEnd - (s.end(s.length - 1) - el.currentTime) * 1000;
   }
-  // Icecast: the player's newest byte is live; what you hear is its buffer behind that
-  if (RV.off === null || !el.buffered.length) return NaN;
-  const d = Math.max(0, el.buffered.end(el.buffered.length - 1) - el.currentTime) * 1000;
-  RV.dSm = RV.dSm === null ? d : RV.dSm + (d - RV.dSm) * 0.05;   // buffer jumps in steps; follow it smoothly
-  return performance.now() - RV.dSm - RV.off;
+  if (RV.off === null) return NaN;
+  if (RV.mode === 'buf') {   // (test) the player's newest byte is live; what you hear is its buffer behind that
+    if (!el.buffered.length) return NaN;
+    const d = Math.max(0, el.buffered.end(el.buffered.length - 1) - el.currentTime) * 1000;
+    RV.dSm = RV.dSm === null ? d : RV.dSm + (d - RV.dSm) * 0.05;
+    return performance.now() - RV.dSm - RV.off;
+  }
+  // Icecast: on connect the server sends the last few seconds at once (burst), the player starts at the
+  // start of that burst and then plays on. Our own connection shows the burst length (RV.burst), the
+  // player's connect time is noted below (rvConnect), and its play position counts on from there.
+  if (RV.burst === null || !rvConnect.t || rvConnect.src !== el.src) return NaN;
+  return rvConnect.t - RV.burst + el.currentTime * 1000 - RV.off;
 }
 
 // --- the AnalyserNode stand-in ------------------------------------------------------------
@@ -2474,6 +2484,8 @@ async function rvStream(url, gen) {      // Icecast: read along, decode every ~0
       // newest byte of a chunk is live when it arrives; the connect burst is older, so take the minimum
       RV.offs.push(arrived - c); if (RV.offs.length > 40) RV.offs.shift();
       RV.off = Math.min(...RV.offs);
+      if (RV.first === null) RV.first = arrived - 0;          // when our first sound arrived
+      if (c > 8000) RV.burst = Math.max(0, RV.first - RV.off); // how old the first sample was on arrival
       rvAdd(t, d);
     }).catch(() => {});
   }
@@ -2522,7 +2534,7 @@ async function rvHls(url, gen) {         // HLS: fetch the chunks around the pla
 function rvStop() {
   RV.gen++; RV.key = '';
   try { RV.ctl && RV.ctl.abort(); } catch (e) {}
-  RV.ctl = null; RV.chunks = []; RV.off = null; RV.offs = []; RV.dSm = null; RV.seg = null; RV_MAG.fill(0);
+  RV.ctl = null; RV.chunks = []; RV.off = null; RV.offs = []; RV.dSm = null; RV.seg = null; RV.burst = null; RV.first = null; RV_MAG.fill(0);
   RV.ctx = null;   // let the decoder go too
   if (IS_IOS && analyser === rvAnalyser) { analyser = null; liveAudio = false; }
   if (RV.state !== 'off') { RV.state = 'off'; vizLive = null; }

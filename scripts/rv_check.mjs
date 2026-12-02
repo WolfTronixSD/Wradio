@@ -23,12 +23,14 @@ console.log('viz panel visible:', await page.evaluate(() => document.getElementB
 async function icecast(n) {
   await page.evaluate(n => play(STATIONS.find(s => s.n === n)), n);
   await page.waitForTimeout(9000);
-  const r = await page.evaluate(async () => {
+  for (const mode of ['', 'buf']) {
+  const r = await page.evaluate(async (mode) => {
+    RV.mode = mode;
     const a = audio, st = STATIONS[curIdx];
     const ac = new AudioContext(); const an = ac.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0.82;
     ac.createMediaStreamSource(a.captureStream()).connect(an);
     const fa = new Uint8Array(1024), fb = new Uint8Array(1024), A = [], B = [];
-    for (let i = 0; i < 500; i++) {          // 25 s at 50 ms
+    for (let i = 0; i < 400; i++) {          // 20 s at 50 ms
       an.getByteFrequencyData(fa); rvAnalyser.getByteFrequencyData(fb);
       let sa = 0, sb = 0; for (let k = 2; k < 200; k++) { sa += fa[k]; sb += fb[k]; }
       A.push(sa); B.push(rvHas ? sb : NaN);
@@ -38,16 +40,17 @@ async function icecast(n) {
     const z = v => { const m = v.reduce((s, x) => s + (x || 0), 0) / v.length; return v.map(x => (x || m) - m); };
     const za = z(A), zb = z(B.map(x => isNaN(x) ? 0 : x));
     let best = [-1, 0];
-    for (let lag = -60; lag <= 60; lag++) {   // ±3 s, positive = bars late
+    for (let lag = -100; lag <= 100; lag++) {   // ±5 s, positive = bars late
       let s = 0, na = 0, nb = 0;
-      for (let i = 60; i < za.length - 60; i++) { s += za[i] * zb[i + lag]; na += za[i] ** 2; nb += zb[i + lag] ** 2; }
+      for (let i = 100; i < za.length - 100; i++) { s += za[i] * zb[i + lag]; na += za[i] ** 2; nb += zb[i + lag] ** 2; }
       const c = s / Math.sqrt(na * nb || 1); if (c > best[0]) best = [c, lag * 50];
     }
-    return { st: st.name, src: a.src.slice(0, 60), kind: RV.kind, state: RV.state, liveFrames: ok + '/500', corr: +best[0].toFixed(2), lagMs: best[1],
+    return { st: st.name, src: a.src.slice(0, 60), kind: RV.kind, state: RV.state, mode: mode || 'connect', liveFrames: ok + '/400', burst: RV.burst && Math.round(RV.burst), corr: +best[0].toFixed(2), lagMs: best[1],
       buf: a.buffered.length ? +(a.buffered.end(a.buffered.length - 1) - a.currentTime).toFixed(1) : null, off: RV.off && Math.round(RV.off), dSm: RV.dSm && Math.round(RV.dSm),
       label: document.getElementById('vizSrc').textContent, ac: typeof __ac };
-  });
+  }, mode);
   console.log('ICECAST', JSON.stringify(r));
+  }
 }
 for (const n of [49, 52, 2]) await icecast(n);
 
