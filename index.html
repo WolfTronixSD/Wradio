@@ -15,7 +15,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.75</title>
+<title>WRadio v2.76</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -483,6 +483,53 @@ body.viz-full #vizOverlay{display:block}
 #vizOverlay .vo-clock{font-family:var(--mono);font-size:2em;letter-spacing:2px}
 #vizOverlay .vo-mode{position:fixed;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-family:var(--mono);
   font-size:0.8em;letter-spacing:3px;color:rgba(255,255,255,0.7);transition:opacity 0.6s}
+/* ============ v2.76: search, own stations, goodnight view, stats, clips ============ */
+.stn-search{display:flex;align-items:center;gap:8px;margin:4px 0 8px;padding:0 12px;border-radius:14px;background:var(--surface);
+  border:1px solid var(--border);min-height:48px}
+.stn-search input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--text);font-family:var(--sans);font-size:1.15em;padding:10px 0}
+.stn-search input::placeholder{color:var(--muted)}
+.stn-search button{background:none;border:none;color:var(--muted);font-size:1.2em;cursor:pointer;padding:6px}
+.search-empty{font-family:var(--mono);font-size:0.8em;color:var(--muted);padding:14px 4px;display:none}
+.inp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--sans);
+  font-size:1.05em;padding:10px 12px;outline:none;margin-bottom:8px}
+.inp:focus{border-color:var(--accent)}
+.btn-full{width:100%;min-height:48px;border-radius:12px;font-family:var(--mono);font-weight:bold;font-size:0.95em;cursor:pointer}
+.mine-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.mine-row:last-child{border-bottom:none}
+.mine-row .mn{flex:1;min-width:0}
+.mine-row .mn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mine-row .mn small{font-family:var(--mono);font-size:0.7em;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mine-row button{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:rgba(127,127,127,0.08);color:var(--text);cursor:pointer}
+.btn-clip{background:none;border:1px solid var(--border);color:var(--text);border-radius:9px;min-height:38px;padding:0 10px;
+  font-family:var(--mono);font-size:0.78em;font-weight:bold;cursor:pointer;flex:none;white-space:nowrap}
+.btn-clip[hidden]{display:none}
+.ios .vol-icon{display:none}
+.vol-ios{font-size:0.92em}
+.btn-clip.rec{color:#fff;background:#e11d48;border-color:#e11d48;animation:blink 1s ease-in-out infinite}
+#nightView{position:fixed;inset:0;z-index:1600;background:#000;display:none;cursor:pointer;font-family:var(--sans);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#nightView.on{display:block}
+#nightView .nv-box{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;transition:left 2s,top 2s;width:90%}
+#nightView .nv-moon{font-size:2.4em;opacity:0.35}
+#nightView .nv-clock{font-family:var(--mono);font-size:5.2em;color:#6b4423;letter-spacing:4px;line-height:1.1}
+#nightView .nv-st{color:#4a3a2c;font-size:1.1em;margin-top:10px}
+#nightView .nv-song{color:#3d3126;font-size:0.95em;margin-top:4px;min-height:1.2em}
+#nightView .nv-sleep{color:#5a4632;font-family:var(--mono);font-size:1em;margin-top:18px}
+#nightView .nv-hint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#2a221b;font-family:var(--mono);font-size:0.75em}
+.stat-big{display:flex;gap:10px;margin-bottom:12px}
+.stat-big div{flex:1;background:rgba(127,127,127,0.08);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
+.stat-big b{display:block;font-size:1.6em;color:var(--text)}
+.stat-big small{font-family:var(--mono);font-size:0.7em;color:var(--muted)}
+.stat-days{display:flex;align-items:flex-end;gap:6px;height:90px;margin:4px 0 4px}
+.stat-days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.stat-days i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 40%,transparent));min-height:3px}
+.stat-days span{font-family:var(--mono);font-size:0.7em;color:var(--muted)}
+.stat-h{font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px;margin:12px 0 6px}
+.stat-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:1em}
+.stat-row .nm{width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat-row .bar{flex:1;height:10px;border-radius:5px;background:rgba(127,127,127,0.12);overflow:hidden}
+.stat-row .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--green))}
+.stat-row .v{font-family:var(--mono);font-size:0.75em;color:var(--muted);width:52px;text-align:right}
 </style>
 </head>
 <body>
@@ -503,6 +550,8 @@ body.viz-full #vizOverlay{display:block}
     style="color:var(--muted);cursor:pointer;font-size:1.2em">✕</span>
 </div>
 
+<!-- GOODNIGHT VIEW (v2.76) -->
+<div id="nightView" onclick="closeNight()"><div class="nv-box"><div class="nv-moon">🌙</div><div class="nv-clock"></div><div class="nv-st"></div><div class="nv-song"></div><div class="nv-sleep"></div></div><div class="nv-hint">tap to close</div></div>
 <!-- ALARM WAKE OVERLAY -->
 <div class="wake-overlay" id="wakeOverlay">
   <div class="wake-label">GOOD MORNING</div>
@@ -525,7 +574,7 @@ body.viz-full #vizOverlay{display:block}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.75</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.76</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -555,13 +604,14 @@ body.viz-full #vizOverlay{display:block}
     <div class="np-controls">
       <button class="btn-stop" id="btnStop" onclick="toggleStop()">&#9632; STOP</button>
       <button class="btn-fav" id="btnFav" hidden onclick="toggleFav()" aria-label="Add to favorites">☆</button>
+      <button class="btn-clip" id="btnClip" hidden onclick="clipNow()" aria-label="Save a clip of the last 30 seconds">⏺ CLIP</button>
       <button class="btn-watch" id="btnWatch" hidden onclick="openVideo()">&#128250; WATCH</button>
       <div class="vol-wrap">
         <span class="vol-icon">&#128264;</span>
         <input type="range" id="volSlider" min="0" max="1" step="0.02" value="1"
           oninput="setVolume(this.value)">
         <span class="vol-val" id="volVal">100</span>
-        <span class="vol-ios">Radio: use the iPhone volume buttons</span>
+        <span class="vol-ios">Volume: iPhone buttons</span>
       </div>
     </div>
     <!-- Seek bar — only visible during MP3 playback -->
@@ -593,6 +643,8 @@ body.viz-full #vizOverlay{display:block}
     <a class="wx-main" id="wxMain" target="_blank" rel="noopener"></a>
     <button class="wx-loc" id="wxLoc" onclick="wxUseGps()" title="Use my phone's location (default Escondido)">📍</button>
   </div>
+  <div class="stn-search"><span aria-hidden="true">🔍</span><input id="stnSearch" type="text" enterkeyhint="search" placeholder="Search stations" oninput="stnFilter()" autocomplete="off" autocorrect="off" spellcheck="false"><button id="stnSearchX" onclick="stnSearchClear()" style="visibility:hidden" aria-label="Clear search">✕</button></div>
+  <div class="search-empty" id="stnSearchNone">No station matches. Add your own under INFO › MY STATIONS.</div>
   <div id="stationList"></div>
 </div>
 
@@ -682,6 +734,7 @@ body.viz-full #vizOverlay{display:block}
     </div>
     <div class="countdown off" id="sleepCountdown">NO TIMER SET</div>
     <div class="pill-row" style="justify-content:center;margin-top:6px">
+      <div class="pill" onclick="openNight()">🌙 GOODNIGHT VIEW</div>
       <div class="pill danger" onclick="clearSleep()">CANCEL</div>
     </div>
   </div>
@@ -735,6 +788,30 @@ body.viz-full #vizOverlay{display:block}
     <div id="songList"></div>
   </div>
   <div class="card">
+    <div class="card-title">📊 LISTENING</div>
+    <div id="statsBox"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📌 MY STATIONS</div>
+    <div style="font-family:var(--mono);font-size:0.7em;color:var(--muted);line-height:1.6em;margin-bottom:8px">
+      Paste any internet radio stream link (https://… .mp3, .aac, .m3u8, or a .pls / .m3u playlist link). TEST plays it first.
+    </div>
+    <input class="inp" id="mineName" placeholder="Station name" maxlength="40" autocomplete="off">
+    <input class="inp" id="mineUrl" placeholder="https://stream link" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="pill-row"><div class="pill" onclick="mineTest()">▶ TEST</div><div class="pill ok" onclick="mineAdd()">＋ ADD</div></div>
+    <div id="mineList"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">⏺ SONG CLIPS</div>
+    <div style="font-family:var(--mono);font-size:0.7em;color:var(--muted);line-height:1.6em;margin-bottom:8px">
+      ⏺ CLIP in the player saves 30 s of the station as a sound file (share it, or save it to Files).
+      German ARD stations, BBC and NPR: always the last 30 s you heard. Other stations: the next 30 s, or the last 30 s with the replay buffer on
+      (it reads the station a second time while it plays: about 0.5-1 MB per minute).
+    </div>
+    <span class="lbl">REPLAY BUFFER (other stations)</span>
+    <div class="pill-row"><div class="pill" id="rep-on" onclick="setReplay(true)">ON</div><div class="pill active" id="rep-off" onclick="setReplay(false)">OFF</div></div>
+  </div>
+  <div class="card">
     <div class="card-title">CARPLAY BACKUP</div>
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--muted);line-height:1.6em;margin-bottom:8px">
       All WRadio stations as a playlist file for a native CarPlay radio app (for example the free Zanoza app: import the file there).
@@ -747,7 +824,7 @@ body.viz-full #vizOverlay{display:block}
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.75 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T07:00:00Z">2026-12-01</span></span>
+        <span style="color:var(--accent)">v2.76 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T08:30:00Z">2026-12-02</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -763,6 +840,15 @@ body.viz-full #vizOverlay{display:block}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.76 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T08:30:00Z">2026-12-02</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        🔍 Station search at the top of STATIONS<br>
+        ⏺ CLIP: save 30 s of a song as a sound file (INFO › SONG CLIPS)<br>
+        🌙 Goodnight view: dim clock with the sleep timer (TIMER › SLEEP TIMER); moves a little each minute, closes when the radio is off<br>
+        📊 Listening stats: time per day, top stations, most heard artists (INFO)<br>
+        📌 My Stations: add any station by pasting its stream link (INFO)
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.75 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T07:00:00Z">2026-12-01</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1199,11 +1285,13 @@ body.viz-full #vizOverlay{display:block}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.75  (2026-12-01)
+//  Version : v2.76  (2026-12-02)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.76 - stnFilter search, own stations (wradio_mine, cat "mine", n>=1000), goodnight view (#nightView), listening stats
+//          (wradio_listen per day), song clips (clipNow: HLS by PDT, Icecast via replay buffer CB or next 30 s)
 //  v2.75 - Themes (html[data-theme] synth/tube/glass, applyTheme, vizBg), favorites (favSec, fav-N tiles mirrored by
 //          MutationObserver), song history (logSong from rdsShow, wradio_songs), full-screen viz (vizTap, setVizFull)
 //  v2.74 - iPhone real viz (RV): own fetch + OfflineAudioContext decode + JS FFT behind an AnalyserNode stand-in
@@ -1969,6 +2057,7 @@ function switchTab(id, el) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('panel-'+id).classList.add('active');
   el.classList.add('active');
+  if (id === 'info') { renderStats(); renderSongs(); }
   if (id === 'viz') {
     // Single call after layout settles — multiple calls caused zombie draw loops
     setTimeout(startSynthViz, 80);
@@ -3593,10 +3682,10 @@ function eggReset() {
 
 // Keep the screen on while a timer or alarm is waiting: when an iPhone locks,
 // the page is frozen and can't beep or start the radio
-let wakeLock = null, wakeWanted = { egg: false, alarm: false, viz: false };
+let wakeLock = null, wakeWanted = { egg: false, alarm: false, viz: false, night: false };
 function keepScreenOn(on, who) {
   wakeWanted[who || 'egg'] = on;
-  const want = wakeWanted.egg || wakeWanted.alarm || wakeWanted.viz;
+  const want = wakeWanted.egg || wakeWanted.alarm || wakeWanted.viz || wakeWanted.night;
   if (!('wakeLock' in navigator)) return;
   if (want && !wakeLock) {
     navigator.wakeLock.request('screen').then(l => { wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }).catch(() => {});
@@ -3605,7 +3694,7 @@ function keepScreenOn(on, who) {
   }
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && (wakeWanted.egg || wakeWanted.alarm || wakeWanted.viz) && !wakeLock) keepScreenOn(true, wakeWanted.alarm ? 'alarm' : wakeWanted.egg ? 'egg' : 'viz');
+  if (document.visibilityState === 'visible' && (wakeWanted.egg || wakeWanted.alarm || wakeWanted.viz || wakeWanted.night) && !wakeLock) keepScreenOn(true, wakeWanted.alarm ? 'alarm' : wakeWanted.egg ? 'egg' : wakeWanted.viz ? 'viz' : 'night');
 });
 
 // ============================================================
@@ -4022,7 +4111,7 @@ function updateMediaSession(name, artist) {
 function exportM3U() {
   const lines = ['#EXTM3U'];
   STATIONS.forEach(st => {
-    if (!st.url || st.feed) return;              // on-demand episodes change daily
+    if (!st.url || st.feed || st.n === 999) return; // on-demand episodes change daily; 999 = a test play
     lines.push('#EXTINF:-1,' + st.name, st.hls || st.url);
   });
   const text = lines.join('\n') + '\n';
@@ -4710,7 +4799,7 @@ function likeNowPlaying() {      // tap the song line in the player: ♥ it
   buzz(15); showToast('♥ Saved: ' + t + ' (INFO › SONG HISTORY)', 'ok');
 }
 function songLinks(t) {
-  const q = encodeURIComponent(t.replace(/^♪\s*/, ''));
+  const q = encodeURIComponent(t.replace(/^♪\s*/, '').replace(/^⏺ Clip:?\s*/, ''));
   return '<a href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener" aria-label="YouTube">▶️</a>'
        + '<a href="https://music.apple.com/us/search?term=' + q + '" target="_blank" rel="noopener" aria-label="Apple Music">🍎</a>'
        + '<a href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener" aria-label="Spotify">🟢</a>';
@@ -4775,7 +4864,331 @@ function updVizOverlay() {
 window.addEventListener('resize', () => { if (document.body.classList.contains('viz-full')) setTimeout(startSynthViz, 120); });
 
 window.addEventListener('load', buildUI);
-window.addEventListener('load', () => { buildFavs(); syncFavBtn(); buildThemePicker(); renderSongs(); });
+// ============================================================
+//  v2.76 SEARCH · OWN STATIONS · GOODNIGHT VIEW · LISTENING STATS · SONG CLIPS
+// ============================================================
+
+// --- Own stations: paste any stream link (INFO › MY STATIONS) ------------------------------
+const MINE_COLORS = [['#f97316','#ef4444'],['#22c55e','#06b6d4'],['#a855f7','#ec4899'],['#eab308','#f97316'],['#3b82f6','#8b5cf6'],['#14b8a6','#22c55e']];
+let mine = [];
+try { mine = (JSON.parse(localStorage.getItem('wradio_mine') || '[]') || []).filter(x => x && x.url && x.n >= 1000); } catch (e) {}
+function cleanName(s) { return String(s || '').replace(/[<>&"]/g, '').trim().slice(0, 40); }
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function mineToStation(x) {
+  const c = MINE_COLORS[x.n % MINE_COLORS.length];
+  LOOK[x.n] = ['📌', 'My station · ' + hostOf(x.url), c[0], c[1]];
+  return { n: x.n, name: x.name, url: x.url, cat: 'mine' };
+}
+mine.forEach(x => STATIONS.push(mineToStation(x)));
+function saveMine() { try { localStorage.setItem('wradio_mine', JSON.stringify(mine)); } catch (e) {} }
+
+async function resolveStreamUrl(u) {   // .pls / .m3u playlist links: take the first stream inside
+  if (!/\.(pls|m3u8?)(\?|$)/i.test(u) || /\.m3u8(\?|$)/i.test(u)) return u;
+  try {
+    const t = await (await fetch(u)).text();
+    const m = t.match(/^(?:File\d+=)?(https?:\/\/\S+)/im);
+    if (m) return m[1].trim();
+  } catch (e) {}
+  return u;
+}
+async function mineTest() {
+  const name = cleanName(document.getElementById('mineName').value) || 'My station';
+  let url = document.getElementById('mineUrl').value.trim();
+  if (!/^https?:\/\//i.test(url)) { showToast('Paste a link that starts with https://', 'err'); return; }
+  url = await resolveStreamUrl(url);
+  if (/^http:\/\//i.test(url)) showToast('Note: http:// links may be blocked by the iPhone. https:// works best', 'err');
+  const i = STATIONS.findIndex(s => s.n === 999); if (i >= 0) STATIONS.splice(i, 1);
+  const t = { n: 999, name: name + ' (test)', url, cat: 'mine' }; STATIONS.push(t);   // play() needs it in the list
+  play(t);
+}
+async function mineAdd() {
+  const name = cleanName(document.getElementById('mineName').value);
+  let url = document.getElementById('mineUrl').value.trim();
+  if (!name) { showToast('Give the station a name', 'err'); return; }
+  if (!/^https?:\/\//i.test(url)) { showToast('Paste a link that starts with https://', 'err'); return; }
+  url = await resolveStreamUrl(url);
+  const n = Math.max(999, ...mine.map(x => x.n)) + 1;
+  const x = { n, name, url };
+  mine.push(x); saveMine();
+  STATIONS.push(mineToStation(x));
+  document.getElementById('mineName').value = ''; document.getElementById('mineUrl').value = '';
+  rebuildMine(); renderMine(); buzz(12);
+  showToast('📌 ' + name + ' added to STATIONS › My Stations', 'ok');
+}
+function mineDelete(n) {
+  const x = mine.find(m => m.n === n); if (!x) return;
+  if (!confirm('Remove "' + x.name + '"?')) return;
+  if (curIdx >= 0 && STATIONS[curIdx].n === n) stopPlay();
+  mine = mine.filter(m => m.n !== n); saveMine();
+  const i = STATIONS.findIndex(s => s.n === n); if (i >= 0) STATIONS.splice(i, 1);
+  favs = favs.filter(f => f !== n); try { localStorage.setItem('wradio_favs', JSON.stringify(favs)); } catch (e) {}
+  rebuildMine(); renderMine(); buildFavs();
+}
+function renderMine() {
+  const box = document.getElementById('mineList'); if (!box) return;
+  box.innerHTML = mine.length ? mine.map(x => '<div class="mine-row"><div class="mn"><b>📌 ' + esc(x.name) + '</b><small>' + esc(x.url) + '</small></div>'
+    + '<button onclick="play(STATIONS.find(s=>s.n===' + x.n + '))" aria-label="Play">▶</button><button onclick="mineDelete(' + x.n + ')" aria-label="Remove">🗑</button></div>').join('')
+    : '<div class="song-empty">No own stations yet.</div>';
+}
+function rebuildMine() {               // the My Stations group on the STATIONS tab
+  const list = document.getElementById('stationList'); if (!list) return;
+  let sec = list.querySelector('.sec-mine');
+  const all = STATIONS.filter(s => s.cat === 'mine');
+  if (!all.length) { if (sec) sec.remove(); return; }
+  if (!sec) { sec = document.createElement('div'); sec.className = 'sec-mine sec-music'; sec.dataset.orderKey = 'mine';
+    const fav = document.getElementById('favSec'); fav ? fav.after(sec) : list.prepend(sec); }
+  sec.innerHTML = ''; delete sec._arrBtn;
+  const lbl = document.createElement('div');
+  lbl.className = 'section-label'; lbl.textContent = 'My Stations'; lbl.dataset.icon = '📌';
+  if (all.length > 1) lbl.appendChild(arrangeButton(sec, lbl));
+  sec.appendChild(lbl);
+  inOrder('mine', all.map(s => s.n)).forEach(n => {
+    const t = stationTile(STATIONS.find(s => s.n === n));
+    t.classList.toggle('active', curIdx >= 0 && STATIONS[curIdx].n === n);
+    sec.appendChild(t);
+  });
+  stnFilter();
+}
+
+// --- Station search --------------------------------------------------------------------------
+function stnFilter() {
+  const inp = document.getElementById('stnSearch'); if (!inp) return;
+  const q = inp.value.trim().toLowerCase();
+  document.getElementById('stnSearchX').style.visibility = q ? 'visible' : 'hidden';
+  const list = document.getElementById('stationList');
+  let shown = 0;
+  list.querySelectorAll('.stn-btn').forEach(b => {
+    const hit = !q || b.textContent.toLowerCase().includes(q);
+    b.style.display = hit ? '' : 'none'; if (hit) shown++;
+  });
+  [...list.children].forEach(sec => {          // groups with nothing left are hidden
+    const any = [...sec.querySelectorAll('.stn-btn')].some(b => b.style.display !== 'none');
+    sec.style.display = any || !q ? '' : 'none';
+    sec.querySelectorAll('.atc-hdr').forEach(h => {
+      const g = h.nextElementSibling;
+      h.style.display = !q || (g && [...g.querySelectorAll('.stn-btn')].some(b => b.style.display !== 'none')) ? '' : 'none';
+    });
+    [...sec.children].forEach(c => { if (c.tagName === 'DIV' && !c.className && c.querySelector('a[href]')) c.style.display = q ? 'none' : 'flex'; });
+  });
+  document.getElementById('stnSearchNone').style.display = q && !shown ? 'block' : 'none';
+}
+function stnSearchClear() { const i = document.getElementById('stnSearch'); i.value = ''; stnFilter(); i.blur(); }
+
+// --- Goodnight view: dim clock for the sleep timer ---------------------------------------------
+let nightT = 0, nightMove = 0;
+function openNight() {
+  const v = document.getElementById('nightView'); if (!v) return;
+  v.classList.add('on'); keepScreenOn(true, 'night'); updNight();
+  clearInterval(nightT); nightT = setInterval(updNight, 1000);
+}
+function closeNight() {
+  const v = document.getElementById('nightView'); if (!v) return;
+  v.classList.remove('on'); keepScreenOn(false, 'night'); clearInterval(nightT);
+}
+function updNight() {
+  const v = document.getElementById('nightView'); if (!v || !v.classList.contains('on')) return;
+  const now = new Date();
+  v.querySelector('.nv-clock').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M$/i, '');
+  v.querySelector('.nv-st').textContent = isPlaying && curIdx >= 0 ? STATIONS[curIdx].name : '';
+  v.querySelector('.nv-song').textContent = isPlaying && RDS.text ? RDS.text : '';
+  const rem = sleepEnd ? sleepEnd - Date.now() : 0;
+  v.querySelector('.nv-sleep').textContent = rem > 0 ? '🌙 radio off in ' + Math.ceil(rem / 60000) + ' min' : isPlaying ? '' : 'Good night';
+  if (++nightMove % 60 === 0) {      // move a little every minute so nothing burns into the screen
+    const b = v.querySelector('.nv-box'); b.style.left = (44 + Math.random() * 12) + '%'; b.style.top = (38 + Math.random() * 14) + '%';
+  }
+  if (!sleepEnd && !isPlaying && nightMove > 5 && !v._doneAt) v._doneAt = Date.now();
+  if (v._doneAt && Date.now() - v._doneAt > 15000) { v._doneAt = 0; closeNight(); }   // radio is off: let the phone sleep
+}
+
+// --- Listening stats ---------------------------------------------------------------------------
+let LS = {}; try { LS = JSON.parse(localStorage.getItem('wradio_listen') || '{}') || {}; } catch (e) {}
+let lsLast = Date.now(), lsDirty = 0;
+function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+setInterval(() => {
+  const now = Date.now(), dt = Math.min(30000, now - lsLast); lsLast = now;
+  const el = out();
+  if (!isPlaying || !el || el.paused) return;
+  const key = mp3CurIdx >= 0 ? 'mp3' : curIdx >= 0 ? String(STATIONS[curIdx].n) : null;
+  if (!key) return;
+  const d = dayKey(new Date());
+  LS[d] = LS[d] || {}; LS[d][key] = (LS[d][key] || 0) + dt / 1000;
+  if (++lsDirty >= 4) {          // save about every minute, keep 120 days
+    lsDirty = 0;
+    const ks = Object.keys(LS).sort(); while (ks.length > 120) delete LS[ks.shift()];
+    try { localStorage.setItem('wradio_listen', JSON.stringify(LS)); } catch (e) {}
+  }
+}, 15000);
+function hm(sec) { const m = Math.round(sec / 60); return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }
+function stName(key) { if (key === 'mp3') return 'My MP3s'; const s = STATIONS.find(x => String(x.n) === key); return s ? s.name : 'Removed station'; }
+function renderStats() {
+  const box = document.getElementById('statsBox'); if (!box) return;
+  const days = [], per = {}; let week = 0, all = 0;
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const rec = LS[dayKey(d)] || {}; let t = 0;
+    Object.entries(rec).forEach(([k, v]) => { t += v; per[k] = (per[k] || 0) + v; });
+    days.push([d, t]); week += t;
+  }
+  Object.values(LS).forEach(r => Object.values(r).forEach(v => { all += v; }));
+  const mx = Math.max(60, ...days.map(x => x[1]));
+  const top = Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const wk = Date.now() - 7 * 864e5, art = {};
+  songs.forEach(x => { if (x.at < wk) return; const a = x.t.split(/\s[-–]\s/)[0].trim(); if (a && a.length < 40 && x.t.includes(' - ')) art[a] = (art[a] || 0) + 1; });
+  const arts = Object.entries(art).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const days7 = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  box.innerHTML =
+    '<div class="stat-big"><div><b>' + hm(week) + '</b><small>LAST 7 DAYS</small></div><div><b>' + hm(week / 7) + '</b><small>PER DAY</small></div><div><b>' + hm(all) + '</b><small>ALL TIME</small></div></div>'
+    + '<div class="stat-days">' + days.map(([d, t]) => '<div><i style="height:' + Math.max(3, t / mx * 70) + 'px" title="' + hm(t) + '"></i><span>' + days7[d.getDay()] + '</span></div>').join('') + '</div>'
+    + (top.length ? '<div class="stat-h">TOP STATIONS · 7 DAYS</div>' + top.map(([k, v]) => '<div class="stat-row"><span class="nm">' + esc(stName(k)) + '</span><span class="bar"><i style="width:' + (v / top[0][1] * 100) + '%"></i></span><span class="v">' + hm(v) + '</span></div>').join('') : '<div class="song-empty">Listening time shows up here once you play a station.</div>')
+    + (arts.length ? '<div class="stat-h">MOST HEARD ARTISTS · 7 DAYS</div>' + arts.map(([a, c]) => '<div class="stat-row"><span class="nm">' + esc(a) + '</span><span class="bar"><i style="width:' + (c / arts[0][1] * 100) + '%"></i></span><span class="v">' + c + '×</span></div>').join('') : '');
+}
+
+// --- Song clips: save what you just heard -----------------------------------------------------
+// HLS stations (ARD, BBC, NPR): the server keeps the last hours, so CLIP takes exactly the last 30 s you heard.
+// Other stations: with "replay buffer" on, WRadio keeps reading the stream along and has the last 60 s ready;
+// without it, CLIP records 30 s from now (the server's connect burst delivers the first part at once).
+const CLIP_SEC = 30;
+const CB = { on: false, gen: 0, ctl: null, src: '', frames: [], off: null, offs: [], first: null, burst: null, c: 0, kind: '' };
+try { CB.on = localStorage.getItem('wradio_replay') === '1'; } catch (e) {}
+let clipBusy = false;
+function clipSync() {          // button visibility + replay buffer life
+  const b = document.getElementById('btnClip');
+  const st = curIdx >= 0 ? STATIONS[curIdx] : null;
+  const ok = !!st && isPlaying && !st.feed && st.cat !== 'podcast' && st.cat !== 'atc' && mp3CurIdx < 0;
+  if (b) b.hidden = !ok;
+  const el = out();
+  const want = ok && CB.on && el && el.src && !isHlsUrl(el.src) && !RV.bad.has(el.src);
+  if (!want) { if (CB.src) cbStop(); return; }
+  if (CB.src !== el.src) cbStart(el.src);
+}
+setInterval(clipSync, 2000);
+function cbStop() { CB.gen++; try { CB.ctl && CB.ctl.abort(); } catch (e) {} Object.assign(CB, { ctl: null, src: '', frames: [], off: null, offs: [], first: null, burst: null, c: 0 }); }
+function frameDur(b, i) {      // ms of one MP3/ADTS frame
+  if ((b[i+1] & 0xF6) === 0xF0) { const sr = [96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350][(b[i+2] >> 2) & 15] || 44100; return 1024 / sr * 1000; }
+  const ver = (b[i+1] >> 3) & 3, sr = (MP3_SR[ver] || MP3_SR[3])[(b[i+2] >> 2) & 3] || 44100;
+  return (ver === 3 ? 1152 : 576) / sr * 1000;
+}
+async function readFrames(url, gen, onFrames, ctl) {   // streams whole frames with their content time
+  const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' });
+  if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
+  const rd = r.body.getReader(); let pend = new Uint8Array(0);
+  while (true) {
+    const { value, done } = await rd.read();
+    if (done) throw new Error('stream ended');
+    if (gen()) return;
+    const m = new Uint8Array(pend.length + value.length); m.set(pend); m.set(value, pend.length); pend = m;
+    if (pend.length < 4000) continue;
+    const [use, rest] = wholeFrames(pend); pend = rest.slice();
+    if (!use.length) { if (pend.length > 200000) pend = new Uint8Array(0); continue; }
+    const fr = []; for (let i = 0; i < use.length;) { const l = frameLen(use, i); if (!l) break; fr.push([use.slice(i, i + l), frameDur(use, i)]); i += l; }
+    if (onFrames(fr, performance.now()) === false) return;
+  }
+}
+function cbStart(src) {
+  cbStop(); CB.src = src; const gen = ++CB.gen; CB.ctl = new AbortController();
+  readFrames(src, () => gen !== CB.gen, (fr, arrived) => {
+    fr.forEach(([b, d]) => { CB.frames.push([CB.c, b]); CB.c += d; });
+    CB.offs.push(arrived - CB.c); if (CB.offs.length > 40) CB.offs.shift();
+    CB.off = Math.min(...CB.offs);
+    if (CB.first === null) CB.first = arrived;
+    if (CB.c > 8000) CB.burst = Math.max(0, CB.first - CB.off);
+    while (CB.frames.length && CB.frames[0][0] < CB.c - 75000) CB.frames.shift();   // keep ~75 s
+  }, CB.ctl).catch(e => { if (gen === CB.gen) { console.warn('[Clip] replay buffer stopped:', e.message); CB.src = ''; } });
+}
+function joinBytes(parts) { const n = parts.reduce((s, p) => s + p.length, 0), r = new Uint8Array(n); let k = 0; parts.forEach(p => { r.set(p, k); k += p.length; }); return r; }
+function clipFileName(ext) {
+  const st = curIdx >= 0 ? STATIONS[curIdx].name : 'WRadio';
+  const song = RDS.text ? ' - ' + RDS.text : '';
+  const d = new Date();
+  return (st + song).replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 80).trim() + ' ' + d.getHours() + '-' + String(d.getMinutes()).padStart(2, '0') + '.' + ext;
+}
+async function saveClip(bytes, ext) {
+  const type = ext === 'mp3' ? 'audio/mpeg' : 'audio/aac';
+  const file = new File([bytes], clipFileName(ext), { type });
+  if (curIdx >= 0) { songs.unshift({ t: '⏺ Clip' + (RDS.text ? ': ' + RDS.text : ''), s: STATIONS[curIdx].name, at: Date.now(), like: true }); saveSongs(); renderSongs(); }
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: file.name }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+  showToast('⏺ Clip saved (Files › Downloads)', 'ok');
+}
+function clipBtn(state) {
+  const b = document.getElementById('btnClip'); if (!b) return;
+  b.classList.toggle('rec', !!state); b.textContent = state || '⏺ CLIP';
+}
+async function clipNow() {
+  if (clipBusy || curIdx < 0) return;
+  const el = out(), src = el.src;
+  clipBusy = true; buzz(15);
+  try {
+    if (isHlsUrl(src)) await clipHls(el, src);
+    else if (CB.src === src && CB.burst !== null && rvConnect.src === src) {
+      const Tc = rvConnect.t - CB.burst + el.currentTime * 1000 - CB.off;
+      const fr = CB.frames.filter(([c]) => c >= Tc - CLIP_SEC * 1000 && c < Tc);
+      if (fr.length < 50) throw new Error('replay buffer still filling, try again in a moment');
+      await saveClip(joinBytes(fr.map(f => f[1])), (fr[0][1][1] & 0xF6) === 0xF0 ? 'aac' : 'mp3');
+    } else await clipLive(src);
+  } catch (e) {
+    console.warn('[Clip]', e.message);
+    showToast(/fetch|network|load|cors|HTTP/i.test(e.message) ? 'This station doesn\'t allow recording' : 'Clip: ' + e.message, 'err');
+  }
+  clipBusy = false; clipBtn('');
+}
+async function clipLive(src) {   // 30 s from now
+  const ctl = new AbortController(), parts = []; let c = 0, isAac = null;
+  const t0 = performance.now();
+  const tick = setInterval(() => clipBtn('⏺ ' + Math.max(1, Math.ceil(CLIP_SEC - c / 1000)) + 's'), 300);
+  try {
+    await readFrames(src, () => false, fr => {
+      fr.forEach(([b, d]) => { if (c < CLIP_SEC * 1000) { parts.push(b); c += d; if (isAac === null) isAac = (b[1] & 0xF6) === 0xF0; } });
+      if (c >= CLIP_SEC * 1000 || performance.now() - t0 > (CLIP_SEC + 20) * 1000) { ctl.abort(); return false; }
+    }, ctl);
+  } finally { clearInterval(tick); }
+  if (c < 5000) throw new Error('no sound received');
+  await saveClip(joinBytes(parts), isAac ? 'aac' : 'mp3');
+}
+async function clipHls(el, src) {    // exact: the 30 s before the playing moment, by clock time
+  clipBtn('⏺ …');
+  let T = NaN; try { T = el.getStartDate().getTime() + el.currentTime * 1000; } catch (e) {}
+  const get = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r; };
+  let media = src, txt = await (await get(src)).text();
+  if (txt.includes('#EXT-X-STREAM-INF')) {   // best quality for a keeper
+    const v = [], L = txt.split(/\r?\n/);
+    L.forEach((l, i) => { if (l.startsWith('#EXT-X-STREAM-INF')) v.push([+(l.match(/BANDWIDTH=(\d+)/) || [0, 0])[1], new URL(L[i + 1].trim(), src).href]); });
+    v.sort((a, b) => b[0] - a[0]); media = v[0][1]; txt = await (await get(media)).text();
+  }
+  const segs = []; let pdt = null, dur = 0;
+  txt.split(/\r?\n/).forEach(l => {
+    if (l.startsWith('#EXT-X-PROGRAM-DATE-TIME:')) pdt = Date.parse(l.slice(25));
+    else if (l.startsWith('#EXTINF:')) dur = parseFloat(l.slice(8)) * 1000;
+    else if (l && l[0] !== '#') { segs.push({ u: new URL(l.trim(), media).href, t: pdt, d: dur }); if (pdt !== null) pdt += dur; }
+  });
+  if (!segs.length) throw new Error('empty playlist');
+  if (!isFinite(T)) {           // no clock from the player: from how far behind live it plays
+    const s = el.seekable, last = segs[segs.length - 1];
+    const behind = s.length ? (s.end(s.length - 1) - el.currentTime) * 1000 : 0;
+    T = (last.t !== null ? last.t + last.d : Date.now()) - behind;
+  }
+  const pick = segs.filter(s => s.t !== null ? s.t + s.d > T - CLIP_SEC * 1000 && s.t < T : false);
+  const use = pick.length ? pick : segs.slice(-Math.ceil(CLIP_SEC / ((segs[0].d || 4000) / 1000)));
+  const parts = [];
+  for (let i = 0; i < use.length; i++) {
+    clipBtn('⏺ ' + Math.round(i / use.length * 100) + '%');
+    const b = new Uint8Array(await (await get(use[i].u)).arrayBuffer());
+    parts.push(b[0] === 0x47 ? tsToAudio(b) : stripId3(b));
+  }
+  const all = joinBytes(parts);
+  await saveClip(all, (all[1] & 0xF6) === 0xF0 ? 'aac' : 'mp3');
+}
+function setReplay(on) {
+  CB.on = on; try { localStorage.setItem('wradio_replay', on ? '1' : '0'); } catch (e) {}
+  document.getElementById('rep-on').classList.toggle('active', on);
+  document.getElementById('rep-off').classList.toggle('active', !on);
+  clipSync();
+}
+
+window.addEventListener('load', () => { buildFavs(); syncFavBtn(); buildThemePicker(); renderSongs(); rebuildMine(); renderMine(); renderStats(); if (CB.on) setReplay(true); });
 window.addEventListener('load', () => { refreshFeeds(); setInterval(refreshFeeds, FEED_MAX_AGE); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshFeeds(); });
 window.addEventListener('load', () => { wxRefresh(); setInterval(wxRefresh, 20 * 60000); });
