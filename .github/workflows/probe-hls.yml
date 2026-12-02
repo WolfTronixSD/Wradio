@@ -6,15 +6,9 @@ jobs:
   probe:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@latest && npx playwright install --with-deps chromium
       - run: |
-          O="Origin: https://wolftronixsd.github.io"
-          for u in https://swr-radio.ard-mcdn.de/swr/radio/swr3/hls/96/seglist.m3u8 https://br-radio.ard-mcdn.de/br/radio/b1obb/hls/96/seglist.m3u8 https://npr-hls.streamguys1.com/npr/live.aac/chunks.m3u8 https://ndr-radio.ard-mcdn.de/ndr/radio/ndrinfo/hls/96/seglist.m3u8; do
-            echo "== $u"; curl -s --compressed "$u" | head -14; echo ...; curl -s --compressed "$u" | tail -5
-            seg=$(curl -s --compressed "$u" | grep -v '^#' | tail -1); base=${u%/*}
-            case "$seg" in http*) su=$seg;; *) su=$base/$seg;; esac
-            echo "segment $su"; curl -s -D /tmp/h -o /tmp/s -H "$O" "$su"; grep -i "access-control-allow-origin\|content-type" /tmp/h; ls -l /tmp/s | awk '{print $5}'; head -c 8 /tmp/s | xxd | head -1
-          done
-          echo "== progressive CORS (iOS direct urls)"
-          for u in https://listen.181fm.com/181-awesome80s_64k.aac https://stream.antenne.de/antenne/stream/aac-64 https://stream.regenbogen.de/2010er/aac-64/ https://ladiesfirst.stream.laut.fm/ladiesfirst https://icecast.ndr.de/ndr/ndrinfo/niedersachsen/mp3/128/stream.mp3; do
-            curl -s -L -D /tmp/h -o /dev/null --max-time 3 -H "$O" "$u"; echo "$u :: $(grep -ci 'access-control-allow-origin' /tmp/h) cors-headers / $(grep -c '^HTTP' /tmp/h) hops"
-          done
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 1
+          node scripts/rv_check.mjs
