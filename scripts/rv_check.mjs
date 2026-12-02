@@ -23,7 +23,7 @@ console.log('viz panel visible:', await page.evaluate(() => document.getElementB
 async function icecast(n) {
   await page.evaluate(n => play(STATIONS.find(s => s.n === n)), n);
   await page.waitForTimeout(9000);
-  for (const mode of ['', 'buf']) {
+  for (const mode of ['']) {
   const r = await page.evaluate(async (mode) => {
     RV.mode = mode;
     const a = audio, st = STATIONS[curIdx];

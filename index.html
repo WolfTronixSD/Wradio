@@ -15,7 +15,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.73</title>
+<title>WRadio v2.74</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -398,7 +398,7 @@ body.vid-open{overflow:hidden}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.73</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.74</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -604,7 +604,7 @@ body.vid-open{overflow:hidden}
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.73 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-01T17:30:00Z">2026-12-01</span></span>
+        <span style="color:var(--accent)">v2.74 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T05:40:00Z">2026-12-01</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -620,6 +620,12 @@ body.vid-open{overflow:hidden}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.74 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T05:40:00Z">2026-12-01</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        Real visualizer on iPhone: the bars now follow the actual music (● LIVE AUDIO ANALYSIS), in sync with what you hear, also with the 60 s cushion. Works for radio and your MP3s<br>
+        No effect on CarPlay: it only runs while the VIZ tab is on screen and never touches the sound path. It reads the station a second time while it runs (about 0.5-1 MB per minute)
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.73 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-01T17:30:00Z">2026-12-01</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1042,11 +1048,14 @@ body.vid-open{overflow:hidden}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.73  (2026-12-01)
+//  Version : v2.74  (2026-12-01)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.74 - iPhone real viz (RV): own fetch + OfflineAudioContext decode + JS FFT behind an AnalyserNode stand-in
+//          (rvAnalyser). HLS synced by PROGRAM-DATE-TIME + getStartDate, Icecast by connect burst, MP3 by currentTime.
+//          VIZ tab visible only; stopped when hidden. CI check vs captureStream: 0.2-0.3 s.
 //  v2.73 - CarPlay round 3: iOS closes every AudioContext while playing (keep-alive, MP3 gain; Apple forum 828298: a live
 //          WebKit AudioContext stutters wireless CarPlay), HLS starts HLS_LAG=60 s behind live (armCushion) + RDS delayed,
 //          hardReconnect swaps src in one step, RDS only updates metadata (nowPlayingMeta + artwork), hidden clock skips DOM,
@@ -2294,14 +2303,14 @@ function toRoutedNow() {
 // audio session) and runs its own FFT on the exact moment you hear:
 //  - HLS (ARD, BBC, NPR): every chunk carries a clock time (PROGRAM-DATE-TIME) and Safari tells the
 //    clock time of what is playing (getStartDate), so the bars match the beat exactly, 60 s cushion included
-//  - Icecast streams: same stream as the player, delayed by the player's own buffer
+//  - Icecast streams: same stream as the player, lined up through the server's connect burst
 //  - your MP3s: the whole file is decoded once and followed by its play position
 // It only runs while the visualizer is on screen; locked phone / CarPlay = fully off.
 // The draw code sees it as a normal AnalyserNode (fftSize 2048, same dB scale and smoothing).
 // when the player's own connection delivered sound (its play position 0)
 const rvConnect = { t: 0, src: '' };
-['loadeddata'].forEach(t => document.getElementById('audio').addEventListener(t, e => { rvConnect.t = performance.now(); rvConnect.src = e.target.src; }));
-const RV = { key: '', gen: 0, ctl: null, kind: '', chunks: [], off: null, offs: [], dSm: null, seg: null, burst: null, first: null, mode: '',
+document.getElementById('audio').addEventListener('loadeddata', e => { rvConnect.t = performance.now(); rvConnect.src = e.target.src; });
+const RV = { key: '', gen: 0, ctl: null, kind: '', chunks: [], off: null, offs: [], seg: null, burst: null, first: null,
              state: 'off', bad: new Set(), timer: 0, ctx: null, frameT: -1 };
 const RV_SR = 22050, RV_N = 2048;
 
@@ -2392,15 +2401,10 @@ function rvNow() {
     return RV.seg.liveEnd - (s.end(s.length - 1) - el.currentTime) * 1000;
   }
   if (RV.off === null) return NaN;
-  if (RV.mode === 'buf') {   // (test) the player's newest byte is live; what you hear is its buffer behind that
-    if (!el.buffered.length) return NaN;
-    const d = Math.max(0, el.buffered.end(el.buffered.length - 1) - el.currentTime) * 1000;
-    RV.dSm = RV.dSm === null ? d : RV.dSm + (d - RV.dSm) * 0.05;
-    return performance.now() - RV.dSm - RV.off;
-  }
   // Icecast: on connect the server sends the last few seconds at once (burst), the player starts at the
   // start of that burst and then plays on. Our own connection shows the burst length (RV.burst), the
   // player's connect time is noted below (rvConnect), and its play position counts on from there.
+  // (Measured against the real sound: within 0.2-0.3 s. Timing by the player's buffer was 2-5 s off.)
   if (RV.burst === null || !rvConnect.t || rvConnect.src !== el.src) return NaN;
   return rvConnect.t - RV.burst + el.currentTime * 1000 - RV.off;
 }
@@ -2534,7 +2538,7 @@ async function rvHls(url, gen) {         // HLS: fetch the chunks around the pla
 function rvStop() {
   RV.gen++; RV.key = '';
   try { RV.ctl && RV.ctl.abort(); } catch (e) {}
-  RV.ctl = null; RV.chunks = []; RV.off = null; RV.offs = []; RV.dSm = null; RV.seg = null; RV.burst = null; RV.first = null; RV_MAG.fill(0);
+  RV.ctl = null; RV.chunks = []; RV.off = null; RV.offs = []; RV.seg = null; RV.burst = null; RV.first = null; RV_MAG.fill(0);
   RV.ctx = null;   // let the decoder go too
   if (IS_IOS && analyser === rvAnalyser) { analyser = null; liveAudio = false; }
   if (RV.state !== 'off') { RV.state = 'off'; vizLive = null; }
