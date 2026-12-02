@@ -15,7 +15,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.74</title>
+<title>WRadio v2.75</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -356,6 +356,133 @@ body.vid-open{overflow:hidden}
 .np-rds{font-size:1.05em;font-weight:600;margin-top:4px;line-height:1.3}
 .np-controls{gap:10px;margin-top:8px}
 .btn-stop{font-size:0.82em;padding:7px 12px;min-height:38px;border-radius:9px;box-shadow:0 3px 10px rgba(255,68,102,0.3)}
+/* ============================================================
+   v2.75 THEMES (INFO › LOOK). Default = the WolfTronix look above.
+   ============================================================ */
+/* --- Neon Synthwave: purple night, striped sun, moving neon grid --- */
+html[data-theme=synth]{--bg:#0d0221;--surface:rgba(38,8,72,0.74);--border:rgba(255,42,109,0.28);--accent:#05d9e8;--green:#05d9e8;--amber:#ff2a6d;--text:#f6e8ff;--muted:#a184c7}
+html[data-theme=synth] body::after{inset:0;filter:none;animation:none;
+  background:radial-gradient(circle at 50% 50%,#ffd319 0,#ff901f 7%,#ff2975 13%,rgba(255,41,117,0) 13.4%),
+    linear-gradient(180deg,#0d0221 0%,#241052 34%,#541b62 50%,#0d0221 50.2%,#0d0221 100%)}
+html[data-theme=synth] body::before{content:'';position:fixed;left:-60%;right:-60%;top:50%;bottom:-30%;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,42,109,0.75) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,42,109,0.75) 1.5px,transparent 1.5px);
+  background-size:46px 46px;transform:perspective(260px) rotateX(62deg);transform-origin:top;opacity:0.45;animation:synthGrid 1.6s linear infinite}
+@keyframes synthGrid{to{background-position:0 46px}}
+html[data-theme=synth] header{background:rgba(13,2,33,0.9)}
+html[data-theme=synth] .logo{background:linear-gradient(90deg,#ff2a6d,#d16bff,#05d9e8);-webkit-background-clip:text;background-clip:text}
+html[data-theme=synth] .logo::first-letter{color:#ff2a6d}
+html[data-theme=synth] .clock-display,html[data-theme=synth] #utcDisplay{text-shadow:0 0 8px currentColor,0 0 18px currentColor}
+html[data-theme=synth] .now-playing{background:rgba(26,4,52,0.82);border:1px solid #ff2a6d;box-shadow:0 0 18px rgba(255,42,109,0.45),inset 0 0 18px rgba(5,217,232,0.12)}
+html[data-theme=synth] .np-station{text-shadow:0 0 10px #ff2a6d}
+html[data-theme=synth] .stn-btn{background:rgba(24,4,48,0.82);border:1px solid rgba(255,42,109,0.55);
+  box-shadow:0 0 10px rgba(255,42,109,0.3),inset 0 0 14px rgba(5,217,232,0.08)}
+html[data-theme=synth] .stn-btn.active{border:2px solid #05d9e8;background:rgba(40,6,80,0.9);
+  box-shadow:0 0 18px #05d9e8,0 0 40px rgba(255,42,109,0.55)}
+html[data-theme=synth] .stn-btn .stn-name{text-shadow:0 0 8px rgba(255,42,109,0.8)}
+html[data-theme=synth] .stn-tag{color:#9ff6ff}
+html[data-theme=synth] .section-label{color:#ff9fd0;text-shadow:0 0 10px #ff2a6d}
+html[data-theme=synth] .tabs{background:rgba(13,2,33,0.92)}
+html[data-theme=synth] .tab.active{border-image:linear-gradient(90deg,#ff2a6d,#05d9e8) 1}
+html[data-theme=synth] input[type=range]{background:linear-gradient(90deg,#ff2a6d,#05d9e8)}
+html[data-theme=synth] .card{background:rgba(26,4,52,0.8);border:1px solid rgba(255,42,109,0.35)}
+html[data-theme=synth] #vizCanvas{border-color:#ff2a6d;box-shadow:0 0 18px rgba(255,42,109,0.4)}
+
+/* --- Vintage Tube Radio: walnut wood, brass trim, glowing amber dial, nixie clocks --- */
+html[data-theme=tube]{--bg:#1b0f08;--surface:rgba(52,30,16,0.9);--border:rgba(214,170,90,0.3);--accent:#ffb000;--green:#ff9a2e;--amber:#ffd27a;--text:#f3e2c0;--muted:#a8916c}
+html[data-theme=tube] body::after{inset:0;filter:none;animation:none;
+  background:radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(0,0,0,0.6) 100%),
+    repeating-linear-gradient(96deg,#3b2210 0 7px,#46290f 7px 10px,#2f1a0b 10px 17px,#3a2111 17px 23px)}
+html[data-theme=tube] header{background:linear-gradient(#2a170a,#1d1007);border-bottom:2px solid #b8893a}
+html[data-theme=tube] .logo{background:linear-gradient(90deg,#f7d58b,#b8893a,#f7d58b);-webkit-background-clip:text;background-clip:text;font-family:Georgia,'Times New Roman',serif;letter-spacing:5px}
+html[data-theme=tube] .logo::first-letter{color:#f7d58b}
+html[data-theme=tube] .clock-display,html[data-theme=tube] #utcDisplay{text-shadow:0 0 6px #ff6a00,0 0 16px #ff6a00}
+html[data-theme=tube] .now-playing{border:2px solid #b8893a;border-radius:14px;
+  background:radial-gradient(ellipse at 50% 130%,rgba(255,170,60,0.4),rgba(36,20,9,0.96) 70%);
+  box-shadow:inset 0 0 22px rgba(0,0,0,0.6),0 6px 18px rgba(0,0,0,0.5)}
+html[data-theme=tube] .np-station{font-family:Georgia,'Times New Roman',serif;color:#fff1d6;text-shadow:0 0 10px rgba(255,176,0,0.6)}
+html[data-theme=tube] .stn-btn{background:linear-gradient(160deg,#5a3418,#3a2010);border:1px solid rgba(184,137,58,0.5);border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,220,160,0.15),0 4px 10px rgba(0,0,0,0.5)}
+html[data-theme=tube] .stn-btn.active{border:2px solid #ffb000;background:linear-gradient(160deg,#7a4a1e,#4a2a12);box-shadow:0 0 18px rgba(255,176,0,0.55)}
+html[data-theme=tube] .stn-btn .stn-name{font-family:Georgia,'Times New Roman',serif;color:#f3e2c0}
+html[data-theme=tube] .stn-btn.active .stn-name{color:#ffe2a6}
+html[data-theme=tube] .stn-tag{color:#d9b97c}
+html[data-theme=tube] .stn-ic{border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7d58b,#b8893a 60%,#6b4a1a);box-shadow:inset 0 -2px 4px rgba(0,0,0,0.4),0 2px 6px rgba(0,0,0,0.5)}
+html[data-theme=tube] .stn-eq i{background:linear-gradient(#ffd27a,#ff6a00)}
+html[data-theme=tube] .section-label{font-family:Georgia,'Times New Roman',serif;color:#e8c98a;letter-spacing:4px;border-bottom:1px solid #b8893a}
+html[data-theme=tube] .tabs{background:#1d1007;border-bottom:2px solid #b8893a}
+html[data-theme=tube] .tab.active{color:#ffb000;border-image:linear-gradient(90deg,#b8893a,#f7d58b) 1}
+html[data-theme=tube] input[type=range]{background:linear-gradient(90deg,#6b4a1a,#f7d58b)}
+html[data-theme=tube] input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 35% 30%,#fff1d6,#b8893a);box-shadow:0 2px 6px rgba(0,0,0,0.6)}
+html[data-theme=tube] .card{background:rgba(44,25,12,0.92);border:1px solid rgba(184,137,58,0.45);border-radius:10px}
+html[data-theme=tube] .btn-stop{background:linear-gradient(135deg,#8b1e12,#c0392b)}
+html[data-theme=tube] #vizCanvas{border:2px solid #b8893a;border-radius:10px}
+html[data-theme=tube] .np-icon{filter:sepia(0.35)}
+
+/* --- Glass Minimal: light frosted glass on soft pastel color --- */
+html[data-theme=glass]{--bg:#e9eef5;--surface:rgba(255,255,255,0.6);--border:rgba(15,23,42,0.1);--accent:#2563eb;--green:#0f172a;--amber:#c2410c;--text:#0f172a;--muted:#64748b;--red:#e11d48}
+html[data-theme=glass] body::after{filter:blur(30px);
+  background:radial-gradient(40% 35% at 20% 15%,#c7d2fe,transparent 70%),radial-gradient(35% 30% at 85% 25%,#bae6fd,transparent 70%),
+    radial-gradient(45% 40% at 70% 90%,#fbcfe8,transparent 70%),radial-gradient(35% 35% at 10% 85%,#bbf7d0,transparent 70%)}
+html[data-theme=glass] header{background:rgba(255,255,255,0.62);border-bottom:1px solid rgba(15,23,42,0.08)}
+html[data-theme=glass] .logo{background:linear-gradient(90deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text}
+html[data-theme=glass] .logo::first-letter{color:#2563eb}
+html[data-theme=glass] .sigbars.active span{background:#16a34a;box-shadow:none}
+html[data-theme=glass] .now-playing{background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 30px rgba(15,23,42,0.08)}
+html[data-theme=glass] .np-station{color:#0f172a}
+html[data-theme=glass] .np-station.idle{color:var(--muted)}
+html[data-theme=glass] .stn-btn{background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.95);
+  box-shadow:0 4px 14px rgba(15,23,42,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html[data-theme=glass] .stn-btn.active{border:2px solid var(--c1);background:rgba(255,255,255,0.9);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 25%,transparent),0 8px 20px rgba(15,23,42,0.12)}
+html[data-theme=glass] .stn-btn .stn-name,html[data-theme=glass] .stn-btn.active .stn-name{color:#0f172a}
+html[data-theme=glass] .stn-tag{color:#475569}
+html[data-theme=glass] .section-label{color:#0f172a}
+html[data-theme=glass] .arr-btn{border-color:rgba(15,23,42,0.15);background:rgba(255,255,255,0.6)}
+html[data-theme=glass] .tabs{background:rgba(255,255,255,0.72);border-bottom:1px solid rgba(15,23,42,0.08)}
+html[data-theme=glass] .tab.active{color:#0f172a;border-image:linear-gradient(90deg,#2563eb,#7c3aed) 1}
+html[data-theme=glass] .tab-ic{filter:grayscale(0.4) opacity(0.8)}
+html[data-theme=glass] .card{background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.9);box-shadow:0 4px 14px rgba(15,23,42,0.06)}
+html[data-theme=glass] .pill.active{color:#0f172a}
+html[data-theme=glass] input[type=range]{background:linear-gradient(90deg,#2563eb,#7c3aed)}
+html[data-theme=glass] .wx-temp,html[data-theme=glass] .wx-sun{color:#0f172a}
+html[data-theme=glass] .wx-main{background:linear-gradient(135deg,rgba(255,200,80,0.3),rgba(56,189,248,0.25));border-color:rgba(255,255,255,0.9)}
+html[data-theme=glass] .wx-loc{background:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.9)}
+html[data-theme=glass] .btn-watch{background:rgba(37,99,235,0.1)}
+
+/* theme picker */
+.theme-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-tile{border:2px solid var(--border);border-radius:14px;padding:8px;background:rgba(0,0,0,0.15);color:var(--text);
+  font-family:var(--sans);font-weight:700;font-size:1em;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.theme-tile .sw{height:46px;border-radius:9px}
+.theme-tile.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+
+/* v2.75 favorites, song history, full-screen visualizer */
+.sec-fav .section-label{color:#ffd54a}
+.btn-fav{background:none;border:1px solid var(--border);color:var(--muted);border-radius:9px;min-height:38px;min-width:42px;font-size:1.25em;cursor:pointer;flex:none}
+.btn-fav.on{color:#ffd54a;border-color:#ffd54a;text-shadow:0 0 8px #ffd54a}
+.btn-fav[hidden]{display:none}
+.np-rds.on{cursor:pointer}
+.song-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.song-row:last-child{border-bottom:none}
+.song-main{flex:1;min-width:0}
+.song-t{font-weight:700;font-size:1.05em;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song-s{font-family:var(--mono);font-size:0.72em;color:var(--muted);margin-top:2px}
+.song-act{display:flex;gap:6px;flex:none}
+.song-act a,.song-act button{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(127,127,127,0.08);color:var(--text);text-decoration:none;font-size:1em;cursor:pointer}
+.song-act .lk.on{color:#ff4d8d;border-color:#ff4d8d}
+.song-empty{font-family:var(--mono);font-size:0.75em;color:var(--muted);padding:8px 0}
+body.viz-full{overflow:hidden}
+body.viz-full #vizCanvas{position:fixed;inset:0;z-index:1500;border-radius:0;border:none;box-shadow:none}
+#vizOverlay{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1501;pointer-events:none;
+  padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,0.65));color:#fff;font-family:var(--sans)}
+body.viz-full #vizOverlay{display:block}
+#vizOverlay .vo-st{font-size:1.6em;font-weight:700}
+#vizOverlay .vo-song{font-size:1.15em;color:#ffd27a;margin-top:2px}
+#vizOverlay .vo-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+#vizOverlay .vo-clock{font-family:var(--mono);font-size:2em;letter-spacing:2px}
+#vizOverlay .vo-mode{position:fixed;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-family:var(--mono);
+  font-size:0.8em;letter-spacing:3px;color:rgba(255,255,255,0.7);transition:opacity 0.6s}
 </style>
 </head>
 <body>
@@ -398,7 +525,7 @@ body.vid-open{overflow:hidden}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.74</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.75</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -421,12 +548,13 @@ body.vid-open{overflow:hidden}
       <div class="np-text">
         <div class="np-station idle" id="npStation">Select a station</div>
         <div class="np-meta" id="npMeta">&nbsp;</div>
-        <div class="np-rds" id="npRds" aria-live="polite"><span></span></div>
+        <div class="np-rds" id="npRds" aria-live="polite" onclick="likeNowPlaying()" title="Tap to keep this song"><span></span></div>
         <div class="np-meta" id="npDiag" style="font-size:0.75em;color:var(--amber);display:none"></div>
       </div>
     </div>
     <div class="np-controls">
       <button class="btn-stop" id="btnStop" onclick="toggleStop()">&#9632; STOP</button>
+      <button class="btn-fav" id="btnFav" hidden onclick="toggleFav()" aria-label="Add to favorites">☆</button>
       <button class="btn-watch" id="btnWatch" hidden onclick="openVideo()">&#128250; WATCH</button>
       <div class="vol-wrap">
         <span class="vol-icon">&#128264;</span>
@@ -509,7 +637,8 @@ body.vid-open{overflow:hidden}
 
 <!-- VISUALIZER -->
 <div class="panel" id="panel-viz">
-  <canvas id="vizCanvas"></canvas>
+  <canvas id="vizCanvas" onclick="vizTap(event)"></canvas>
+  <div id="vizOverlay"><div class="vo-mode"></div><div class="vo-row"><div><div class="vo-st"></div><div class="vo-song"></div></div><div class="vo-clock"></div></div></div>
   <div class="viz-controls">
     <button class="viz-btn active" onclick="setVizMode('fft',this)">FFT</button>
     <button class="viz-btn" onclick="setVizMode('scope',this)">SCOPE</button>
@@ -522,6 +651,7 @@ body.vid-open{overflow:hidden}
   </div>
   <div class="viz-note" id="vizSrc" style="color:var(--green);font-size:0.95em"></div>
   <div class="viz-note">
+    Tap the picture for full screen (tap the left or right edge to change the style, the middle to close).
     Real audio analysis needs the station to allow it (CORS). Stations that don't
     still play normally and show a simulated visualizer.
   </div>
@@ -592,6 +722,19 @@ body.vid-open{overflow:hidden}
 <!-- INFO -->
 <div class="panel" id="panel-info">
   <div class="card">
+    <div class="card-title">LOOK</div>
+    <div class="theme-row" id="themeRow"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🎵 SONG HISTORY</div>
+    <div class="pill-row" id="songPills">
+      <div class="pill active" onclick="setSongFilter('all',this)">ALL</div>
+      <div class="pill" onclick="setSongFilter('like',this)">♥ KEPT</div>
+      <div class="pill danger" style="margin-left:auto" onclick="clearSongs()">CLEAR</div>
+    </div>
+    <div id="songList"></div>
+  </div>
+  <div class="card">
     <div class="card-title">CARPLAY BACKUP</div>
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--muted);line-height:1.6em;margin-bottom:8px">
       All WRadio stations as a playlist file for a native CarPlay radio app (for example the free Zanoza app: import the file there).
@@ -604,7 +747,7 @@ body.vid-open{overflow:hidden}
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.74 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T05:40:00Z">2026-12-01</span></span>
+        <span style="color:var(--accent)">v2.75 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T07:00:00Z">2026-12-01</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -620,6 +763,14 @@ body.vid-open{overflow:hidden}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.75 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T07:00:00Z">2026-12-01</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        Themes (INFO › LOOK): Neon Synthwave, Vintage Tube Radio, Glass Minimal, or the WolfTronix look<br>
+        Favorites: ☆ next to STOP puts the station in a Favorites group at the top (hold to arrange)<br>
+        Song history (INFO): every song the stations announce, with YouTube / Apple Music / Spotify search. Tap the song line in the player to keep it (♥)<br>
+        Full-screen visualizer: tap the picture. Edges change the style, middle closes; the screen stays on
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.74 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T05:40:00Z">2026-12-01</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1048,11 +1199,13 @@ body.vid-open{overflow:hidden}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.74  (2026-12-01)
+//  Version : v2.75  (2026-12-01)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.75 - Themes (html[data-theme] synth/tube/glass, applyTheme, vizBg), favorites (favSec, fav-N tiles mirrored by
+//          MutationObserver), song history (logSong from rdsShow, wradio_songs), full-screen viz (vizTap, setVizFull)
 //  v2.74 - iPhone real viz (RV): own fetch + OfflineAudioContext decode + JS FFT behind an AnalyserNode stand-in
 //          (rvAnalyser). HLS synced by PROGRAM-DATE-TIME + getStartDate, Icecast by connect burst, MP3 by currentTime.
 //          VIZ tab visible only; stopped when hidden. CI check vs captureStream: 0.2-0.3 s.
@@ -2596,12 +2749,15 @@ function startSynthViz() {
 
   // Size canvas — use window width as reliable fallback on iOS
   const dpr = window.devicePixelRatio || 1;
-  const w = Math.max(canvas.offsetWidth, panel.offsetWidth - 24, window.innerWidth - 28);
+  const full = document.body.classList.contains('viz-full');   // v2.75 full screen
+  const w = full ? window.innerWidth : Math.max(canvas.offsetWidth, panel.offsetWidth - 24, window.innerWidth - 28);
+  const hCss = full ? window.innerHeight : 150;
   canvas.width  = Math.round(w * dpr);
-  canvas.height = Math.round(150 * dpr);
+  canvas.height = Math.round(hCss * dpr);
   canvas.style.width  = w + 'px';
-  canvas.style.height = '150px';
+  canvas.style.height = hCss + 'px';
   window.addEventListener('resize', () => {
+    if (document.body.classList.contains('viz-full')) return;
     const nw = Math.max(canvas.offsetWidth, window.innerWidth - 28);
     canvas.width = Math.round(nw * dpr);
     canvas.style.width = nw + 'px';
@@ -2629,7 +2785,7 @@ function startSynthViz() {
     const W = canvas.width / dpr, H = canvas.height / dpr;
     if (W < 10 || H < 10) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#12121a';
+    ctx.fillStyle = vizBg;
     ctx.fillRect(0, 0, W, H);
 
     // Read isPlaying LIVE each frame — not captured at creation time
@@ -3437,10 +3593,10 @@ function eggReset() {
 
 // Keep the screen on while a timer or alarm is waiting: when an iPhone locks,
 // the page is frozen and can't beep or start the radio
-let wakeLock = null, wakeWanted = { egg: false, alarm: false };
+let wakeLock = null, wakeWanted = { egg: false, alarm: false, viz: false };
 function keepScreenOn(on, who) {
   wakeWanted[who || 'egg'] = on;
-  const want = wakeWanted.egg || wakeWanted.alarm;
+  const want = wakeWanted.egg || wakeWanted.alarm || wakeWanted.viz;
   if (!('wakeLock' in navigator)) return;
   if (want && !wakeLock) {
     navigator.wakeLock.request('screen').then(l => { wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }).catch(() => {});
@@ -3449,7 +3605,7 @@ function keepScreenOn(on, who) {
   }
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && (wakeWanted.egg || wakeWanted.alarm) && !wakeLock) keepScreenOn(true, wakeWanted.alarm ? 'alarm' : 'egg');
+  if (document.visibilityState === 'visible' && (wakeWanted.egg || wakeWanted.alarm || wakeWanted.viz) && !wakeLock) keepScreenOn(true, wakeWanted.alarm ? 'alarm' : wakeWanted.egg ? 'egg' : 'viz');
 });
 
 // ============================================================
@@ -4334,6 +4490,7 @@ function rdsShow(t) {
   if (!el) return;
   RDS.text = t || '';
   el.querySelector('span').textContent = t ? '♪ ' + t : '';
+  if (t) logSong(t);
   el.classList.toggle('on', !!t);
   el.classList.remove('scroll');
   if (t) requestAnimationFrame(() => {
@@ -4452,7 +4609,173 @@ onAudible('pause', e => {
 // iPhone: let Web Audio play even with the ring/silent switch on, like normal media
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}
 
+// ============================================================
+//  v2.75 THEMES · FAVORITES · SONG HISTORY · FULL-SCREEN VIZ
+// ============================================================
+const THEMES = {
+  wolf:  { label: 'WolfTronix',         sw: 'linear-gradient(135deg,#07070d 0%,#7b2ff7 55%,#00d4ff 100%)', bar: '#07070d', viz: '#12121a' },
+  synth: { label: 'Neon Synthwave',     sw: 'radial-gradient(circle at 50% 62%,#ffd319 0,#ff2975 22%,transparent 23%),linear-gradient(#241052 0,#541b62 60%,#0d0221 60%,#0d0221 100%)', bar: '#0d0221', viz: '#0d0221' },
+  tube:  { label: 'Vintage Tube Radio', sw: 'radial-gradient(ellipse at 50% 120%,#ffb000 0,rgba(255,176,0,0) 60%),repeating-linear-gradient(96deg,#3b2210 0 6px,#2f1a0b 6px 11px)', bar: '#1b0f08', viz: '#140a04' },
+  glass: { label: 'Glass Minimal',      sw: 'radial-gradient(60% 60% at 25% 30%,#c7d2fe,transparent),radial-gradient(60% 60% at 80% 70%,#fbcfe8,transparent),#eef2f7', bar: '#e9eef5', viz: '#111827' },
+};
+let curTheme = 'wolf', vizBg = '#12121a';
+function applyTheme(k) {
+  if (!THEMES[k]) k = 'wolf';
+  curTheme = k; vizBg = THEMES[k].viz;
+  if (k === 'wolf') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = k;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEMES[k].bar;
+  try { localStorage.setItem('wradio_theme', k); } catch (e) {}
+  document.querySelectorAll('.theme-tile').forEach(t => t.classList.toggle('on', t.dataset.k === k));
+}
+function buildThemePicker() {
+  const row = document.getElementById('themeRow'); if (!row) return;
+  row.innerHTML = '';
+  Object.entries(THEMES).forEach(([k, t]) => {
+    const b = document.createElement('button');
+    b.className = 'theme-tile' + (k === curTheme ? ' on' : ''); b.dataset.k = k;
+    b.innerHTML = '<div class="sw" style="background:' + t.sw + '"></div>' + t.label;
+    b.onclick = () => { applyTheme(k); buzz(10); };
+    row.appendChild(b);
+  });
+}
+try { applyTheme(localStorage.getItem('wradio_theme') || 'wolf'); } catch (e) { applyTheme('wolf'); }
+
+// --- Favorites: ★ in the player, a Favorites group at the top of STATIONS -------------------
+let favs = [];
+try { favs = (JSON.parse(localStorage.getItem('wradio_favs') || '[]') || []).filter(n => typeof n === 'number'); } catch (e) {}
+function isFav(n) { return favs.includes(n); }
+function toggleFav() {
+  if (curIdx < 0) return;
+  const n = STATIONS[curIdx].n;
+  favs = isFav(n) ? favs.filter(x => x !== n) : favs.concat(n);
+  try { localStorage.setItem('wradio_favs', JSON.stringify(favs)); } catch (e) {}
+  buzz(12);
+  showToast(isFav(n) ? '★ ' + STATIONS[curIdx].name + ' added to Favorites' : STATIONS[curIdx].name + ' removed from Favorites', 'ok');
+  buildFavs(); syncFavBtn();
+}
+function syncFavBtn() {
+  const b = document.getElementById('btnFav'); if (!b) return;
+  const st = curIdx >= 0 ? STATIONS[curIdx] : null;
+  b.hidden = !st;
+  const on = !!st && isFav(st.n);
+  b.classList.toggle('on', on); b.textContent = on ? '★' : '☆';
+  b.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites');
+}
+function buildFavs() {
+  const list = document.getElementById('stationList'); if (!list) return;
+  let sec = document.getElementById('favSec');
+  if (!sec) { sec = document.createElement('div'); sec.id = 'favSec'; sec.className = 'sec-fav sec-music'; sec.dataset.orderKey = 'fav'; list.prepend(sec); }
+  sec.innerHTML = ''; delete sec._arrBtn;
+  const ns = favs.filter(n => STATIONS.some(s => s.n === n));
+  sec.hidden = !ns.length;
+  if (!ns.length) return;
+  const lbl = document.createElement('div');
+  lbl.className = 'section-label'; lbl.textContent = 'Favorites'; lbl.dataset.icon = '⭐';
+  if (ns.length > 1) lbl.appendChild(arrangeButton(sec, lbl));
+  sec.appendChild(lbl);
+  inOrder('fav', ns).forEach(n => {
+    const s = STATIONS.find(x => x.n === n);
+    const t = stationTile(s); t.id = 'fav-' + n;           // 'fav-' is 4 letters like 'stn-' (saveOrder reads the number after it)
+    t.classList.toggle('active', curIdx >= 0 && STATIONS[curIdx].n === n);
+    sec.appendChild(t);
+  });
+}
+// the favorite tile lights up together with the station's own tile
+new MutationObserver(ms => ms.forEach(m => {
+  const el = m.target;
+  if (!el.id || !el.id.startsWith('stn-')) return;
+  const f = document.getElementById('fav-' + el.id.slice(4));
+  if (f) f.classList.toggle('active', el.classList.contains('active'));
+  syncFavBtn();
+})).observe(document.getElementById('stationList') || document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+// --- Song history: every song text the stations sent, with search links and ♥ -------------
+let songs = [], songFilter = 'all';
+try { songs = JSON.parse(localStorage.getItem('wradio_songs') || '[]') || []; } catch (e) {}
+function saveSongs() { try { localStorage.setItem('wradio_songs', JSON.stringify(songs.slice(0, 300))); } catch (e) {} }
+function logSong(t) {
+  if (!t || curIdx < 0) return;
+  const st = STATIONS[curIdx].name;
+  if (songs.some(x => x.t === t && x.s === st && Date.now() - x.at < 30 * 60000)) return;   // same song again
+  songs.unshift({ t, s: st, at: Date.now(), like: false });
+  if (songs.length > 300) songs.length = 300;
+  saveSongs(); renderSongs();
+}
+function likeNowPlaying() {      // tap the song line in the player: ♥ it
+  const t = RDS.text; if (!t) return;
+  logSong(t);
+  const st = curIdx >= 0 ? STATIONS[curIdx].name : '';
+  const x = songs.find(x => x.t === t && x.s === st);
+  if (x) { x.like = true; saveSongs(); renderSongs(); }
+  buzz(15); showToast('♥ Saved: ' + t + ' (INFO › SONG HISTORY)', 'ok');
+}
+function songLinks(t) {
+  const q = encodeURIComponent(t.replace(/^♪\s*/, ''));
+  return '<a href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener" aria-label="YouTube">▶️</a>'
+       + '<a href="https://music.apple.com/us/search?term=' + q + '" target="_blank" rel="noopener" aria-label="Apple Music">🍎</a>'
+       + '<a href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener" aria-label="Spotify">🟢</a>';
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function renderSongs() {
+  const box = document.getElementById('songList'); if (!box) return;
+  const rows = songs.map((x, i) => [x, i]).filter(([x]) => songFilter === 'all' || x.like).slice(0, 120);
+  if (!rows.length) { box.innerHTML = '<div class="song-empty">' + (songFilter === 'all' ? 'Songs the stations announce show up here.' : 'Tap ♡ on a song, or tap the song line in the player, to keep it here.') + '</div>'; return; }
+  const today = new Date().toDateString();
+  box.innerHTML = rows.map(([x, i]) => {
+    const d = new Date(x.at);
+    const when = (d.toDateString() === today ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return '<div class="song-row"><div class="song-main"><div class="song-t">' + esc(x.t) + '</div><div class="song-s">' + when + ' · ' + esc(x.s) + '</div></div>'
+      + '<div class="song-act"><button class="lk' + (x.like ? ' on' : '') + '" onclick="songLike(' + i + ')" aria-label="Like">' + (x.like ? '♥' : '♡') + '</button>' + songLinks(x.t) + '</div></div>';
+  }).join('');
+}
+function songLike(i) { if (songs[i]) { songs[i].like = !songs[i].like; saveSongs(); renderSongs(); buzz(10); } }
+function setSongFilter(f, el) {
+  songFilter = f;
+  document.querySelectorAll('#songPills .pill').forEach(p => p.classList.toggle('active', p === el));
+  renderSongs();
+}
+function clearSongs() {
+  const keep = songs.filter(x => x.like);
+  if (!confirm(keep.length ? 'Clear the song history? Your ' + keep.length + ' ♥ songs stay.' : 'Clear the song history?')) return;
+  songs = keep; saveSongs(); renderSongs();
+}
+
+// --- Full-screen visualizer: tap the picture; tap left/right edge = other style, middle = close ---
+let vizFullT = 0;
+function vizModes() { return [...document.querySelectorAll('.viz-btn')]; }
+function vizTap(e) {
+  const full = document.body.classList.contains('viz-full');
+  if (!full) { setVizFull(true); return; }
+  const x = e.clientX / window.innerWidth;
+  if (x < 0.25 || x > 0.75) {
+    const bs = vizModes(), i = bs.findIndex(b => b.classList.contains('active'));
+    const nb = bs[(i + (x < 0.25 ? -1 : 1) + bs.length) % bs.length];
+    nb.click(); showVizMode(); buzz(8);
+  } else setVizFull(false);
+}
+function showVizMode() {
+  const m = document.querySelector('#vizOverlay .vo-mode'), b = document.querySelector('.viz-btn.active');
+  if (!m || !b) return;
+  m.textContent = '◀  ' + b.textContent + '  ▶   ·   tap middle to close';
+  m.style.opacity = 1; clearTimeout(m._t); m._t = setTimeout(() => { m.style.opacity = 0; }, 2200);
+}
+function setVizFull(on) {
+  document.body.classList.toggle('viz-full', on);
+  keepScreenOn(on, 'viz');
+  clearInterval(vizFullT);
+  if (on) { updVizOverlay(); vizFullT = setInterval(updVizOverlay, 500); showVizMode(); }
+  setTimeout(startSynthViz, 60);
+}
+function updVizOverlay() {
+  const o = document.getElementById('vizOverlay'); if (!o) return;
+  o.querySelector('.vo-st').textContent = curIdx >= 0 ? STATIONS[curIdx].name : mp3CurIdx >= 0 && mp3Tracks[mp3CurIdx] ? mp3Tracks[mp3CurIdx].name : 'WRadio';
+  o.querySelector('.vo-song').textContent = RDS.text ? '♪ ' + RDS.text : '';
+  o.querySelector('.vo-clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+window.addEventListener('resize', () => { if (document.body.classList.contains('viz-full')) setTimeout(startSynthViz, 120); });
+
 window.addEventListener('load', buildUI);
+window.addEventListener('load', () => { buildFavs(); syncFavBtn(); buildThemePicker(); renderSongs(); });
 window.addEventListener('load', () => { refreshFeeds(); setInterval(refreshFeeds, FEED_MAX_AGE); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshFeeds(); });
 window.addEventListener('load', () => { wxRefresh(); setInterval(wxRefresh, 20 * 60000); });
