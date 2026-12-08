@@ -15,7 +15,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.76</title>
+<title>WRadio v2.77</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -574,7 +574,7 @@ body.viz-full #vizOverlay{display:block}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.76</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.77</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -824,7 +824,7 @@ body.viz-full #vizOverlay{display:block}
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.76 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T08:30:00Z">2026-12-02</span></span>
+        <span style="color:var(--accent)">v2.77 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T07:15:00Z">2026-12-07</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -840,6 +840,12 @@ body.viz-full #vizOverlay{display:block}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.77 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T07:15:00Z">2026-12-07</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        🌲 Badisch aus der Heimat: SWR4 Südbaden (Freiburg), SWR4 Baden Radio (Karlsruhe), Regenbogen Südbaden &amp; Mittelbaden<br>
+        🗣 SWR4 "Mundart &amp; Musik": 9-10 PM in Germany = 12-1 PM in San Diego
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.76 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-02T08:30:00Z">2026-12-02</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1285,11 +1291,12 @@ body.viz-full #vizOverlay{display:block}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.76  (2026-12-02)
+//  Version : v2.77  (2026-12-07)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.77 - Baden stations n53-56: SWR4 Südbaden (swr4fr) + Baden Radio (swr4ka) with HLS, Regenbogen freiburg/karlsruhe
 //  v2.76 - stnFilter search, own stations (wradio_mine, cat "mine", n>=1000), goodnight view (#nightView), listening stats
 //          (wradio_listen per day), song clips (clipNow: HLS by PDT, Icecast via replay buffer CB or next 30 s)
 //  v2.75 - Themes (html[data-theme] synth/tube/glass, applyTheme, vizBg), favorites (favSec, fav-N tiles mirrored by
@@ -1488,6 +1495,11 @@ const STATIONS = [
   {n:50, name:"Regenbogen Nur Musik", url:"https://stream.regenbogen.de/musik/mp3-128/",                            cat:"german", hls:"https://stream.regenbogen.de/musik/aac-64/"},
   {n:51, name:"Regenbogen Unplugged", url:"https://stream.regenbogen.de/unplugged/mp3-128/",                        cat:"german", hls:"https://stream.regenbogen.de/unplugged/aac-64/"},
   {n:52, name:"Radio Ladies First",   url:"https://ladiesfirst.stream.laut.fm/ladiesfirst",                         cat:"german"},
+  // Badisch aus der Heimat (v2.77): SWR4 regional studios + Radio Regenbogen regional, tested from GitHub's servers
+  {n:53, name:"SWR4 Südbaden",        url:"https://liveradio.swr.de/sw282p3/swr4fr/play.mp3",                       cat:"german", hls:"https://swr-radio.ard-mcdn.de/swr/radio/swr4fr/hls/master.m3u8"},
+  {n:54, name:"SWR4 Baden Radio",     url:"https://liveradio.swr.de/sw282p3/swr4ka/play.mp3",                       cat:"german", hls:"https://swr-radio.ard-mcdn.de/swr/radio/swr4ka/hls/master.m3u8"},
+  {n:55, name:"Regenbogen Südbaden",  url:"https://stream.regenbogen.de/freiburg/mp3-128/",                         cat:"german"},
+  {n:56, name:"Regenbogen Mittelbaden", url:"https://stream.regenbogen.de/karlsruhe/mp3-128/",                      cat:"german"},
   // --- ATC San Diego (KMYF = Montgomery Field) ---
   // News (v2.56): public broadcasters, tested from GitHub's servers
   {n:36, name:"BBC World Service",    url:"https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",                cat:"world", hls:"https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8"},
@@ -1552,6 +1564,8 @@ const LOOK = {
   47:['🎙️','Latest episode','#d4145a','#fbb03b'],     48:['🥦','Latest episode','#11998e','#38ef7d'],
   49:['🍉','Baden-Baden · 2010s pop','#ff6a88','#ff99ac'],  50:['📻','Baden-Baden · 80s-2000s · no talk','#f7b733','#fc4a1a'],
   51:['🎸','Baden-Baden · unplugged','#c471f5','#fa71cd'],  52:['💃','Baden-Baden · 80s','#ee0979','#ff6a00'],
+  53:['🌲','Freiburg · Mundart & Musik 12-1 PM','#11998e','#38ef7d'],  54:['🍷','Karlsruhe · SWR4 Baden','#c33764','#1d2671'],
+  55:['🌈','Freiburg · 101.1 · Südbaden','#f7971e','#ffd200'],  56:['🏰','Karlsruhe · 100.4 · Mittelbaden','#4776e6','#8e54e9'],
 };
 // Each airport has its own colors so the ATC groups are easy to tell apart
 const AIRPORT_COLORS = {
