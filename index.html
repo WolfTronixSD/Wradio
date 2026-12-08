@@ -15,7 +15,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.77</title>
+<title>WRadio v2.78</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -171,7 +171,7 @@ select{background:var(--bg);border:1px solid var(--border);border-radius:6px;col
   font-family:var(--mono);font-size:0.72em;padding:8px 16px;border-radius:6px;
   transition:transform 0.3s;z-index:500;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
-.toast.error{border-color:var(--red);color:var(--red)}
+.toast.error,.toast.err{border-color:var(--red);color:var(--red)}
 .toast.ok{border-color:var(--green);color:var(--green)}
 
 /* ============================================================
@@ -574,7 +574,7 @@ body.viz-full #vizOverlay{display:block}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.77</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.78</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -681,6 +681,7 @@ body.viz-full #vizOverlay{display:block}
     <div id="mp3Tracks"></div>
     <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
       <div class="pill" onclick="mp3Prev()">&#9664; PREV</div>
+      <div class="pill" onclick="mp3Next()">NEXT &#9654;</div>
       <div class="pill" id="mp3ShufPill" onclick="toggleMp3Shuffle()">SHUFFLE: OFF</div>
       <div class="pill" id="mp3RepPill" onclick="toggleMp3Repeat()">REPEAT: OFF</div>
     </div>
@@ -824,7 +825,7 @@ body.viz-full #vizOverlay{display:block}
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.77 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T07:15:00Z">2026-12-07</span></span>
+        <span style="color:var(--accent)">v2.78 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T18:40:00Z">2026-12-08</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -840,6 +841,17 @@ body.viz-full #vizOverlay{display:block}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.78 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T18:40:00Z">2026-12-08</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        🔎 Full review: 16 fixes<br>
+        ⏯ Pause then play on CarPlay, the lock screen or the steering wheel brings the station back<br>
+        📶 Less data in the car: no podcast or video feed downloads while locked, update check reads 4 KB instead of 300 KB<br>
+        🌈 iPhone live visualizer steps aside after a station buffers, so the music gets the whole connection<br>
+        💿 MP3: NEXT button, PREV restarts the song first, shuffle never repeats the same song, stops cleanly after the last one<br>
+        ⏰ Alarm can't ring twice if the page reloads<br>
+        🛠 Smaller fixes: resume after a long pause, sleep fade, Spotify links open the app, Google Drive button hidden until set up
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.77 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T07:15:00Z">2026-12-07</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1291,11 +1303,15 @@ body.viz-full #vizOverlay{display:block}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.77  (2026-12-07)
+//  Version : v2.78  (2026-12-08)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.78 - Audit: mediaSession pause = toggleStop (play resumes), heartbeat skips ended, MP3 end of list isPlaying=false,
+//          stale resume -> play(st,true), feeds/weather not while hidden + video feed lazy, update check Range 4 KB/newer()/5 min,
+//          radioAlarmFired in localStorage, viz single resize handler + no draw off screen, iOS RV off after diag.waits,
+//          .toast.err, MP3 NEXT/prev-restart/shuffle no repeat, spotify: links on iOS, Drive UI hidden w/o client id, fadeIv
 //  v2.77 - Baden stations n53-56: SWR4 Südbaden (swr4fr) + Baden Radio (swr4ka) with HLS, Regenbogen freiburg/karlsruhe
 //  v2.76 - stnFilter search, own stations (wradio_mine, cat "mine", n>=1000), goodnight view (#nightView), listening stats
 //          (wradio_listen per day), song clips (clipNow: HLS by PDT, Icecast via replay buffer CB or next 30 s)
@@ -1986,8 +2002,14 @@ function buildUI() {
     if (banner) banner.style.display = 'flex';
   }
 
+  // v2.78: Google Drive needs an OAuth client id in GDRIVE_CLIENT_ID; until it has one the button only
+  // showed an error, so it and the OR line stay hidden
+  const driveOn = GDRIVE_CLIENT_ID !== 'YOUR_CLIENT_ID.apps.googleusercontent.com';
+  if (!driveOn) { const g = document.getElementById('gdrivePicker'); if (g) { g.hidden = true; g.style.display = 'none';
+    g.previousElementSibling && (g.previousElementSibling.style.display = 'none');
+    const orRow = g.previousElementSibling && g.previousElementSibling.previousElementSibling; if (orRow) orRow.style.display = 'none'; } }
   // Restore last Google Drive playlist (names only shown — re-fetched when user signs in)
-  const savedPlaylist = localStorage.getItem('wradio_gdrive_playlist');
+  const savedPlaylist = driveOn && localStorage.getItem('wradio_gdrive_playlist');
   if (savedPlaylist) {
     try {
       const pl = JSON.parse(savedPlaylist);
@@ -2011,7 +2033,7 @@ function buildUI() {
     const btnLabel = document.getElementById('btnStop')?.innerHTML || '';
     const userPaused = btnLabel.includes('RESUME');
     const el = out();
-    if (isPlaying && !userPaused && el.paused && el.src) {
+    if (isPlaying && !userPaused && el.paused && el.src && !el.ended) {
       console.log('[Heartbeat] Restarting interrupted audio');
       el.play().catch(() => {});
     }
@@ -2095,6 +2117,7 @@ function play(station, feedReady) {
   if (mp3CurIdx >= 0) { document.getElementById('mp3-'+mp3CurIdx)?.classList.remove('active'); mp3CurIdx = -1; }
 
   mp3Release(); // radio never goes through the MP3 volume path
+  if (fadeIv) { clearInterval(fadeIv); fadeIv = null; applyVolume(fadeFrom); } // v2.78: a sleep fade doesn't stop the new station
   curIdx = STATIONS.indexOf(station);
   yieldedToOther = false;
   isPlaying = true; // set BEFORE play() so viz activates immediately
@@ -2177,8 +2200,10 @@ function toggleStop() {
       if (curIdx >= 0) rdsStart(STATIONS[curIdx]);
     }).catch(() => {
       isPlaying = false;
-      // Stale stream — reload
-      if (curIdx >= 0) { if (waMode) audio.crossOrigin = 'anonymous'; audio.src = waMode ? STATIONS[curIdx].url : directUrl(STATIONS[curIdx]); if (!waMode) armCushion(audio); audio.play().catch(()=>{}); }
+      // Stale stream — reload. v2.78: back to STOP/playing when that works (it used to stay on RESUME,
+      // with no reconnects, while the sound played)
+      if (curIdx >= 0 && mp3CurIdx < 0) play(STATIONS[curIdx], true);
+      else document.getElementById('npMeta').textContent = 'Tap to retry';
     });
   } else {
     stopPlay();
@@ -2186,6 +2211,8 @@ function toggleStop() {
 }
 
 function stopPlay() {
+  if (fadeIv) { clearInterval(fadeIv); fadeIv = null; applyVolume(fadeFrom); }
+  yieldedToOther = false; hlsLag = 0;
   rdsStop();
   showWatch(null);
   if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
@@ -2403,9 +2430,11 @@ async function loadVideoFeed(st) {
     return true;
   } catch (e) { console.warn('[Video feed]', st.name, e.message); return false; }
 }
-function refreshFeeds() { STATIONS.forEach(s => {
+// v2.78: only while the screen shows WRadio. Podcast feeds can be several MB (Joe Rogan lists every
+// episode), and reading them every 10 min in the background took data and CPU away from the radio
+// (CarPlay). A tap on an old episode still reads its feed first (waitForFeed). Videos load on WATCH.
+function refreshFeeds() { if (document.hidden) return; STATIONS.forEach(s => {
   if (s.feed && !feedFresh(s)) loadFeed(s);
-  if (s.video && !vidFresh(s)) loadVideoFeed(s);
 }); }
 function epLabel(st) {
   const d = st.epDate;
@@ -2803,7 +2832,8 @@ function rvSync() {
   if (!IS_IOS) return;                 // desktop has the real AnalyserNode already
   const panel = document.getElementById('panel-viz');
   const el = out();
-  const on = !document.hidden && isPlaying && panel && panel.offsetParent !== null && el && el.src && !el.paused &&
+  // v2.78: once the station had to buffer, the second download for the bars stops, so the music gets the whole connection
+  const on = !document.hidden && isPlaying && panel && panel.offsetParent !== null && el && el.src && !el.paused && !(diag.waits && mp3CurIdx < 0) &&
              (mp3CurIdx >= 0 || (curIdx >= 0 && !STATIONS[curIdx].feed && STATIONS[curIdx].cat !== 'podcast'));
   if (!on) { if (RV.key) rvStop(); return; }
   const src = el.src, key = src;
@@ -2859,12 +2889,15 @@ function startSynthViz() {
   canvas.height = Math.round(hCss * dpr);
   canvas.style.width  = w + 'px';
   canvas.style.height = hCss + 'px';
-  window.addEventListener('resize', () => {
+  // v2.78: one resize handler (each visit to VIZ added another one before)
+  canvas._onResize && window.removeEventListener('resize', canvas._onResize);
+  canvas._onResize = () => {
     if (document.body.classList.contains('viz-full')) return;
     const nw = Math.max(canvas.offsetWidth, window.innerWidth - 28);
     canvas.width = Math.round(nw * dpr);
     canvas.style.width = nw + 'px';
-  });
+  };
+  window.addEventListener('resize', canvas._onResize);
 
   const ctx = canvas.getContext('2d');
   const NUM_BANDS = 48;
@@ -2880,9 +2913,10 @@ function startSynthViz() {
     vizRAF = requestAnimationFrame(draw);
     // iPhone: draw only while the visualizer tab is showing, at about 20 fps, so the
     // phone's CPU goes to playing the stream (heavy drawing made CarPlay audio stutter)
+    if (document.hidden || panel.offsetParent === null) return; // v2.78: computers too: no drawing off screen
     if (IS_IOS) {
       const now = performance.now();
-      if (now - lastDraw < 50 || panel.offsetParent === null) return;
+      if (now - lastDraw < 50) return;
       lastDraw = now;
     }
     const W = canvas.width / dpr, H = canvas.height / dpr;
@@ -3471,13 +3505,15 @@ function checkSleepTimer() {
   document.getElementById('sleepCountdown').style.color = rem < 60000 ? 'var(--amber)' : '';
 }
 
+let fadeIv = null, fadeFrom = 1;
 function fadeOut() {
-  const startVol = curVol();
+  const startVol = fadeFrom = curVol();
   let i = 0;
-  const iv = setInterval(() => {
+  if (fadeIv) clearInterval(fadeIv);
+  fadeIv = setInterval(() => {
     i++;
     applyVolume(Math.max(0, startVol * (1 - i/60)));
-    if (i >= 60) { clearInterval(iv); stopPlay(); applyVolume(startVol); }
+    if (i >= 60) { clearInterval(fadeIv); fadeIv = null; stopPlay(); applyVolume(startVol); }
   }, 50);
 }
 
@@ -3806,7 +3842,7 @@ function setAlarm() {
   localStorage.setItem('radioAlarm', JSON.stringify({time:t, station:s}));
   showAlarmStatus(t, s);
   alarmActive = true;
-  alarmFiredOn = '';
+  alarmFiredOn = '-'; try { localStorage.removeItem('radioAlarmFired'); } catch (e) {}
   // unlock playback now (this is a tap) so the radio can start by itself later
   if (BEEPERS[s]) prepareAlarmBeeper(s); else { unlockMain(); connectFFT(); }
   ensureKeepAlive();
@@ -3836,14 +3872,17 @@ let alarmFiredOn = ''; // date the alarm last went off, so it fires once a day
 function checkAlarmFire(now, hh, mm, ss) {
   const saved = localStorage.getItem('radioAlarm');
   if (!saved) return;
-  const a = JSON.parse(saved);
+  let a; try { a = JSON.parse(saved); } catch (e) { return; }
+  if (!a || typeof a.time !== 'string') return;
   const today = now.toDateString();
+  if (!alarmFiredOn) { try { alarmFiredOn = localStorage.getItem('radioAlarmFired') || ''; } catch (e) {} }
   if (alarmFiredOn === today) return;
   // fire at the alarm minute, or up to 10 minutes late if the phone was busy
   const [ah, am] = a.time.split(':').map(Number);
   const late = (now.getHours() * 60 + now.getMinutes()) - (ah * 60 + am);
   if (late < 0 || late > 10) return;
   alarmFiredOn = today;
+  try { localStorage.setItem('radioAlarmFired', today); } catch (e) {} // v2.78: a reload doesn't ring it twice
   fireAlarm(a);
 }
 
@@ -4089,8 +4128,10 @@ function updateMediaSession(name, artist) {
     navigator.mediaSession.playbackState = 'playing';
   });
   navigator.mediaSession.setActionHandler('pause', () => {
-    if (mp3CurIdx >= 0) { out().pause(); navigator.mediaSession.playbackState = 'paused'; }
-    else stopPlay();
+    if (mp3CurIdx >= 0) { out().pause(); navigator.mediaSession.playbackState = 'paused'; return; }
+    // v2.78: pause like the on-screen STOP button, so ▶ on the lock screen, CarPlay or the steering
+    // wheel brings the same station back (stopPlay forgot the station, and ▶ then did nothing)
+    if (isPlaying && !out().paused) toggleStop(); else stopPlay();
   });
   navigator.mediaSession.setActionHandler('stop', stopPlay);
 
@@ -4267,6 +4308,7 @@ function mp3Next() {
   let next;
   if (mp3Shuffle) {
     next = Math.floor(Math.random() * mp3Tracks.length);
+    if (mp3Tracks.length > 1 && next === mp3CurIdx) next = (next + 1 + Math.floor(Math.random() * (mp3Tracks.length - 1))) % mp3Tracks.length;
   } else {
     next = (mp3CurIdx + 1) % mp3Tracks.length;
   }
@@ -4275,6 +4317,7 @@ function mp3Next() {
 
 function mp3Prev() {
   if (!mp3Tracks.length) return;
+  if (mp3CurIdx >= 0 && out().currentTime > 3) { out().currentTime = 0; return; } // like any player: back to the start first
   const prev = mp3CurIdx <= 0 ? mp3Tracks.length - 1 : mp3CurIdx - 1;
   playMp3(prev);
 }
@@ -4307,6 +4350,8 @@ onAudible('ended', () => {
   if (mp3Repeat) { playMp3(mp3CurIdx); }
   else if (mp3CurIdx < mp3Tracks.length - 1 || mp3Shuffle) { mp3Next(); }
   else { // end of list
+    isPlaying = false; // v2.78: or the heartbeat played the last song again every 5 s
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
     document.getElementById('mp3-'+mp3CurIdx)?.classList.remove('active');
     mp3CurIdx = -1;
     document.getElementById('npStation').textContent = 'Select a station';
@@ -4816,7 +4861,7 @@ function songLinks(t) {
   const q = encodeURIComponent(t.replace(/^♪\s*/, '').replace(/^⏺ Clip:?\s*/, ''));
   return '<a href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener" aria-label="YouTube">▶️</a>'
        + '<a href="https://music.apple.com/us/search?term=' + q + '" target="_blank" rel="noopener" aria-label="Apple Music">🍎</a>'
-       + '<a href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener" aria-label="Spotify">🟢</a>';
+       + '<a href="' + (IS_IOS ? 'spotify:search:' : 'https://open.spotify.com/search/') + q + '" target="_blank" rel="noopener" aria-label="Spotify">🟢</a>'; // the iPhone app ignores web search links
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function renderSongs() {
@@ -4927,6 +4972,7 @@ async function mineAdd() {
   STATIONS.push(mineToStation(x));
   document.getElementById('mineName').value = ''; document.getElementById('mineUrl').value = '';
   rebuildMine(); renderMine(); buzz(12);
+  { const g = document.querySelector('#alarmStation optgroup[label="Radio"]'); if (g) { const o = document.createElement('option'); o.value = n; o.textContent = n + '  ' + name; g.appendChild(o); } }
   showToast('📌 ' + name + ' added to STATIONS › My Stations', 'ok');
 }
 function mineDelete(n) {
@@ -5204,8 +5250,8 @@ function setReplay(on) {
 
 window.addEventListener('load', () => { buildFavs(); syncFavBtn(); buildThemePicker(); renderSongs(); rebuildMine(); renderMine(); renderStats(); if (CB.on) setReplay(true); });
 window.addEventListener('load', () => { refreshFeeds(); setInterval(refreshFeeds, FEED_MAX_AGE); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshFeeds(); });
-window.addEventListener('load', () => { wxRefresh(); setInterval(wxRefresh, 20 * 60000); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshFeeds(); wxRefresh(); } });
+window.addEventListener('load', () => { wxRefresh(); setInterval(() => { if (!document.hidden) wxRefresh(); }, 20 * 60000); });
 if (IS_IOS) document.documentElement.classList.add('ios');
 
 // Start keep-alive AND pre-connect FFT element on first user interaction
@@ -5234,13 +5280,19 @@ document.querySelectorAll('[data-at]').forEach(el => { const d = new Date(el.dat
 // 10 minutes, a home-screen app sometimes longer), so check the live page and offer a one-tap update.
 (function () {
   const mine = (document.title.match(/v([\d.]+)/) || [])[1];
-  let shown = '';
+  let shown = '', lastCheck = 0;
+  const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
   async function check() {
+    // v2.78: at most every 5 min, only the first 4 KB (the title is near the top, the page is ~300 KB),
+    // and only a newer version counts (a lagging server copy could offer an older one)
+    if (document.hidden || Date.now() - lastCheck < 5 * 60000) return;
+    lastCheck = Date.now();
     try {
-      const r = await fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' });
+      const r = await fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-4095' } });
       if (!r.ok) return;
       const live = ((await r.text()).match(/<title>WRadio v([\d.]+)<\/title>/) || [])[1];
-      if (!live || live === mine || live === shown) return;
+      if (!live || !mine || !newer(live, mine) || live === shown) return;
       shown = live;
       const bar = document.getElementById('updBar');
       bar.textContent = '🆕 WRadio v' + live + ' is ready · tap to update';
