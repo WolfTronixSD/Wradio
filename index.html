@@ -15,7 +15,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.78</title>
+<title>WRadio v2.79</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -563,10 +563,10 @@ body.viz-full #vizOverlay{display:block}
 
 <!-- EGG TIMER DONE OVERLAY -->
 <div class="wake-overlay" id="eggOverlay" style="background:rgba(5,5,10,0.97)">
-  <div style="font-size:4em">🥚</div>
-  <div class="wake-label" style="color:var(--amber);letter-spacing:4px">EGG TIMER</div>
+  <div style="font-size:4em" id="eggDoneIcon">🥚</div>
+  <div class="wake-label" id="eggDoneLabel" style="color:var(--amber);letter-spacing:4px">EGG TIMER</div>
   <div style="font-family:var(--mono);font-size:2em;color:var(--amber);letter-spacing:4px;text-shadow:0 0 30px var(--amber)">DONE!</div>
-  <div style="font-family:var(--mono);font-size:0.75em;color:var(--muted);letter-spacing:2px;margin-top:8px">6 MINUTES</div>
+  <div style="font-family:var(--mono);font-size:0.75em;color:var(--muted);letter-spacing:2px;margin-top:8px" id="eggDoneMin">6 MINUTES</div>
   <button class="wake-btn" onclick="eggDismiss()" style="background:var(--amber);color:#000;margin-top:20px;animation:glow 1.5s ease-in-out infinite" id="eggDoneBtn">✓ DISMISS</button>
 </div>
 
@@ -574,7 +574,7 @@ body.viz-full #vizOverlay{display:block}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.78</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.79</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -713,15 +713,21 @@ body.viz-full #vizOverlay{display:block}
 <!-- SLEEP TIMER -->
 <div class="panel" id="panel-timer">
   <div class="card">
-    <div class="card-title">🥚 EGG TIMER</div>
-    <div style="display:flex;align-items:center;justify-content:center;margin:6px 0">
-      <div id="eggCountdown" class="countdown off" style="font-size:3em;letter-spacing:6px;min-width:120px;text-align:center">6:00</div>
+    <div class="card-title">⏲ KITCHEN TIMER</div>
+    <div class="pill-row" id="timerPresets" style="justify-content:center"></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0">
+      <div class="pill" onclick="eggAdj(-1)" style="font-size:1em;padding:8px 14px" aria-label="One minute less">−1</div>
+      <div id="eggCountdown" class="countdown off" style="font-size:3em;letter-spacing:6px;min-width:140px;text-align:center">6:00</div>
+      <div class="pill" onclick="eggAdj(1)" style="font-size:1em;padding:8px 14px" aria-label="One minute more">+1</div>
     </div>
     <div class="pill-row" style="justify-content:center;gap:8px">
       <div class="pill" id="eggStartBtn" onclick="eggStart()" style="font-size:0.8em;padding:8px 20px;border-color:var(--amber);color:var(--amber)">▶ START</div>
       <div class="pill" id="eggResetBtn" onclick="eggReset()" style="font-size:0.8em;padding:8px 20px">↺ RESET</div>
     </div>
     <div id="eggStatus" style="font-family:var(--mono);font-size:0.65em;color:var(--muted);text-align:center;margin-top:8px;min-height:1em"></div>
+    <div style="font-family:var(--mono);font-size:0.6em;color:var(--muted);text-align:center;margin-top:6px;line-height:1.6em">
+      Rings even if you leave WRadio or lock the phone.<br>Don't swipe WRadio closed. Music from another app stops it.
+    </div>
   </div>
   <div class="card">
     <div class="card-title">SLEEP TIMER</div>
@@ -825,7 +831,7 @@ body.viz-full #vizOverlay{display:block}
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.78 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T18:40:00Z">2026-12-08</span></span>
+        <span style="color:var(--accent)">v2.79 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T22:51:00Z">2026-12-08</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -841,6 +847,13 @@ body.viz-full #vizOverlay{display:block}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.79 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T22:51:00Z">2026-12-08</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        🚗 Turning the car radio off (or switching source) now really stops WRadio. ▶ in the car brings it back<br>
+        ⏲ Kitchen timer: 🥚 Egg 6, 🍕 Pizza 12, 10/15/20/30 min and ±1<br>
+        🔔 The timer rings even after you leave WRadio or lock the phone, and shows on the lock screen
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.78 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T18:40:00Z">2026-12-08</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1303,11 +1316,14 @@ body.viz-full #vizOverlay{display:block}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.78  (2026-12-08)
+//  Version : v2.79  (2026-12-08)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.79 - Outside pause (car off, call, Siri) -> yieldToOtherApp after 700 ms check, heartbeat waits 3 s after a pause;
+//          kitchen timer presets (TIMER_PRESETS, wradio_timer) + ringer WAV (silence + 5 min chimes, timerWavUrl) played
+//          while no radio plays so iOS rings it with the page frozen; timerSoundSync hands over with the radio
 //  v2.78 - Audit: mediaSession pause = toggleStop (play resumes), heartbeat skips ended, MP3 end of list isPlaying=false,
 //          stale resume -> play(st,true), feeds/weather not while hidden + video feed lazy, update check Range 4 KB/newer()/5 min,
 //          radioAlarmFired in localStorage, viz single resize handler + no draw off screen, iOS RV off after diag.waits,
@@ -2033,7 +2049,7 @@ function buildUI() {
     const btnLabel = document.getElementById('btnStop')?.innerHTML || '';
     const userPaused = btnLabel.includes('RESUME');
     const el = out();
-    if (isPlaying && !userPaused && el.paused && el.src && !el.ended) {
+    if (isPlaying && !userPaused && el.paused && el.src && !el.ended && Date.now() - pauseSeenAt > 3000) {
       console.log('[Heartbeat] Restarting interrupted audio');
       el.play().catch(() => {});
     }
@@ -2175,8 +2191,8 @@ function play(station, feedReady) {
 let pausedAt = 0;
 function toggleStop() {
   const audio = out(); // the element you hear (Web Audio copy on iPhone)
-  if (isPlaying && !audio.paused) {
-    // Pause
+  if (isPlaying && (!audio.paused || yieldedToOther)) {
+    // Pause (v2.79: also when the phone/car already paused the element: keep the station for ▶)
     audio.pause();
     if (!waMode) audioFFT.pause(); // the silent analysis copy doesn't need to keep downloading
     isPlaying = false;
@@ -2186,6 +2202,7 @@ function toggleStop() {
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     pausedAt = Date.now();
     ensureKeepAlive();
+    if (eggEnd) setTimeout(timerSoundSync, 300);
   } else if (!isPlaying && audio.src) {
     // Resume
     yieldedToOther = false;
@@ -2236,6 +2253,7 @@ function stopPlay() {
   document.getElementById('seekSlider').value = 0;
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
   ensureKeepAlive(); // wake-up alarm set: keep the app awake now that nothing plays
+  if (eggEnd) setTimeout(timerSoundSync, 300); // v2.79: kitchen timer keeps the app awake now
 }
 
 function setVolume(v) {
@@ -3526,7 +3544,95 @@ function setFade(on) {
 // ============================================================
 //  EGG TIMER — 6 minutes with Web Audio beeper alarm
 // ============================================================
-const EGG_DURATION = 6 * 60; // 6 minutes in seconds
+// v2.79 kitchen timer: presets (egg, pizza, ...) and ±1 min. It now rings after you leave the app:
+// iPhone freezes a web page in the background unless it plays sound, so when no station plays the
+// timer plays its own sound file: silence for the whole countdown, then 5 min of chimes. The phone
+// plays that file by itself, so it rings on time even if the page is frozen. With the radio on, the
+// radio keeps the page awake and the timer beeps as before.
+const TIMER_PRESETS = [[6, '🥚', 'Egg'], [12, '🍕', 'Pizza'], [10, '⏲', '10 min'], [15, '⏲', '15 min'], [20, '⏲', '20 min'], [30, '⏲', '30 min']];
+let EGG_DURATION = 6 * 60; // seconds, set by the presets and ±1
+let eggName = 'Egg', eggIcon = '🥚', eggStartAt = 0;
+try { const t = JSON.parse(localStorage.getItem('wradio_timer') || 'null'); if (t && t.sec >= 60 && t.sec <= 3600) { EGG_DURATION = t.sec; eggName = t.name || 'Timer'; eggIcon = t.icon || '⏲'; } } catch (e) {}
+const mmss = sec => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+function buildTimerPresets() {
+  const row = document.getElementById('timerPresets'); if (!row) return;
+  row.innerHTML = '';
+  TIMER_PRESETS.forEach(([m, ic, nm]) => {
+    const b = document.createElement('div');
+    b.className = 'pill' + (EGG_DURATION === m * 60 && eggName === nm ? ' active' : '');
+    b.textContent = (ic === '⏲' ? '' : ic + ' ') + nm + (ic === '⏲' ? '' : ' ' + m);
+    b.onclick = () => eggPick(m * 60, nm, ic);
+    row.appendChild(b);
+  });
+  if (!eggEnd) document.getElementById('eggCountdown').textContent = mmss(EGG_DURATION);
+}
+function eggPick(sec, name, icon) {
+  if (eggEnd) { showToast('Stop the running timer first', 'error'); return; }
+  EGG_DURATION = Math.max(60, Math.min(3600, sec)); eggName = name; eggIcon = icon;
+  try { localStorage.setItem('wradio_timer', JSON.stringify({ sec: EGG_DURATION, name: eggName, icon: eggIcon })); } catch (e) {}
+  buildTimerPresets(); buzz(8);
+}
+function eggAdj(d) {
+  if (eggEnd) { showToast('Stop the running timer first', 'error'); return; }
+  const sec = Math.round(EGG_DURATION / 60 + d) * 60;
+  const p = TIMER_PRESETS.find(x => x[0] * 60 === sec);
+  eggPick(sec, p ? p[2] : 'Timer', p ? p[1] : '⏲');
+}
+
+// The ringer file: 8-bit mono WAV at 3 kHz (30 min ≈ 5.4 MB, made in memory, nothing downloaded)
+let timerAudio = null, timerUrl = '';
+const RING_SEC = 300;
+function timerWavUrl(waitSec) {
+  const sr = 3000, n0 = Math.round(waitSec * sr), len = n0 + RING_SEC * sr;
+  const buf = new ArrayBuffer(44 + len), v = new DataView(buf), d = new Uint8Array(buf, 44);
+  d.fill(128);
+  const tones = [[0, 880], [0.3, 1046], [0.6, 1318], [1.0, 880], [1.3, 1046], [1.6, 1318]];
+  for (let k = 0; k < RING_SEC / 3; k++) tones.forEach(([t, f]) => {
+    const st = n0 + Math.round((k * 3 + t) * sr), n = Math.round(0.25 * sr);
+    for (let i = 0; i < n && st + i < len; i++) d[st + i] = 128 + Math.round(Math.sin(2 * Math.PI * f * i / sr) * 110 * Math.min(1, i / 30, (n - i) / 60));
+  });
+  const str = (o, x) => [...x].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); v.setUint32(4, 36 + len, true); str(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  str(36, 'data'); v.setUint32(40, len, true);
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+const radioOn = () => isPlaying && !out().paused;
+function timerSoundStart() {     // during the START tap, so iPhone lets it play later
+  timerSoundStop();
+  timerUrl = timerWavUrl(EGG_DURATION);
+  timerAudio = new Audio(timerUrl);
+  timerAudio.setAttribute('playsinline', ''); timerAudio.preload = 'auto';
+  if (radioOn()) return; // radio keeps the page awake; starting a second sound now could pause the radio on iPhone
+  timerAudio.play().then(timerMeta).catch(e => console.warn('[Timer] sound file:', e.message));
+}
+function timerSoundStop() {
+  if (timerAudio) { try { timerAudio.pause(); timerAudio.removeAttribute('src'); timerAudio.load(); } catch (e) {} }
+  if (timerUrl) URL.revokeObjectURL(timerUrl);
+  timerAudio = null; timerUrl = '';
+}
+function timerSoundOn() { return !!timerAudio && !timerAudio.paused; }
+// With the radio on, the radio keeps the page awake; without it, the ringer file must be playing
+function timerSoundSync() {
+  if (!timerAudio || !eggStartAt) return;
+  if (radioOn()) { if (!timerAudio.paused && !eggBeeping) timerAudio.pause(); return; }
+  if (timerAudio.paused) {
+    try { timerAudio.currentTime = Math.max(0, (Date.now() - eggStartAt) / 1000); } catch (e) {}
+    timerAudio.play().then(timerMeta).catch(() => {});
+  }
+}
+function timerMeta() {           // lock screen: what the timer is and when it rings
+  if (!('mediaSession' in navigator) || radioOn() || !eggEnd) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: eggIcon + ' ' + eggName + ' timer',
+      artist: 'Rings at ' + new Date(eggEnd).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), album: 'WRadio', artwork: NP_ART });
+    navigator.mediaSession.playbackState = 'playing';
+    navigator.mediaSession.setActionHandler('pause', () => { if (eggBeeping) eggDismiss(); });   // pause while ringing = stop
+    navigator.mediaSession.setActionHandler('stop', () => { eggDismiss(); });
+    navigator.mediaSession.setActionHandler('play', () => { timerSoundSync(); });
+  } catch (e) {}
+}
 let eggEnd      = null;  // timestamp when timer fires
 let eggInterval = null;  // setInterval handle
 let eggBeeping  = false; // true while alarm is sounding
@@ -3535,13 +3641,15 @@ function eggStart() {
   if (eggEnd) { // already running — pause/resume toggle
     eggReset(); return;
   }
-  eggEnd = Date.now() + EGG_DURATION * 1000;
+  eggStartAt = Date.now();
+  eggEnd = eggStartAt + EGG_DURATION * 1000;
+  timerSoundStart(); // v2.79: rings even with WRadio in the background
   prepareAlertSound(); // iPhone only allows sound that was started from a tap, so unlock it now
   keepScreenOn(true);
   document.getElementById('eggStartBtn').textContent = '■ STOP';
   document.getElementById('eggStartBtn').style.borderColor = 'var(--red)';
   document.getElementById('eggStartBtn').style.color = 'var(--red)';
-  document.getElementById('eggStatus').textContent = 'Timer running...';
+  document.getElementById('eggStatus').textContent = eggIcon + ' ' + eggName + ' · rings at ' + new Date(eggEnd).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   document.getElementById('eggCountdown').className = 'countdown';
   document.getElementById('eggCountdown').style.color = 'var(--green)';
   eggInterval = setInterval(eggTick, 250);
@@ -3551,6 +3659,7 @@ function eggStart() {
 
 function eggTick() {
   if (!eggEnd) return;
+  timerSoundSync();
   const rem = Math.max(0, eggEnd - Date.now());
   const m   = Math.floor(rem / 60000);
   const s   = Math.floor((rem % 60000) / 1000);
@@ -3573,13 +3682,24 @@ function eggTick() {
 
 function eggFire() {
   // Show fullscreen overlay
+  document.getElementById('eggDoneIcon').textContent = eggIcon;
+  document.getElementById('eggDoneLabel').textContent = eggName.toUpperCase() + ' TIMER';
+  document.getElementById('eggDoneMin').textContent = mmss(EGG_DURATION).replace(/:00$/, '') + ' MINUTES';
+  const late = Date.now() - (eggStartAt + EGG_DURATION * 1000);
+  if (late > 60000) document.getElementById('eggDoneMin').textContent += ' · ' + Math.round(late / 60000) + ' MIN AGO';
   document.getElementById('eggOverlay').classList.add('show');
   // Vibrate if supported
   if (navigator.vibrate) navigator.vibrate([300,100,300,100,300,100,600]);
-  // Play beeper alarm using Web Audio API
   eggBeeping = true;
-  eggBeep();
-  startAlertSound();
+  if (timerSoundOn()) {
+    // the ringer file is already at its chimes; make sure it is at the ringing part
+    const ringAt = EGG_DURATION + 0.2;
+    if (timerAudio.currentTime < EGG_DURATION - 2 || timerAudio.currentTime > EGG_DURATION + RING_SEC - 5) { try { timerAudio.currentTime = ringAt; } catch (e) {} }
+  } else {
+    // radio on (or no ringer file): beep next to it as before
+    eggBeep();
+    startAlertSound();
+  }
   keepScreenOn(false);
   document.getElementById('eggStatus').textContent = '✓ Done!';
   document.getElementById('eggStartBtn').textContent = '▶ START';
@@ -3709,6 +3829,8 @@ function eggBeep() {
 function eggDismiss() {
   eggBeeping = false;
   stopAlertSound();
+  timerSoundStop();
+  if (curIdx >= 0 && isPlaying) updateMediaSession(STATIONS[curIdx].name); // lock screen back to the radio
   document.getElementById('eggOverlay').classList.remove('show');
   eggReset();
 }
@@ -3719,9 +3841,11 @@ function eggReset() {
   eggEnd = null;
   eggBeeping = false;
   stopAlertSound();
+  timerSoundStop(); eggStartAt = 0;
+  if ('mediaSession' in navigator && !isPlaying) { try { navigator.mediaSession.playbackState = 'none'; } catch (e) {} }
   keepScreenOn(false);
   const el = document.getElementById('eggCountdown');
-  el.textContent = '6:00';
+  el.textContent = mmss(EGG_DURATION);
   el.style.color = '';
   el.className = 'countdown off';
   document.getElementById('eggStartBtn').textContent = '▶ START';
@@ -4123,7 +4247,7 @@ function updateMediaSession(name, artist) {
   // Play / Pause
   navigator.mediaSession.setActionHandler('play', () => {
     // Paused (STOP, or gave way to another app): resume the station properly
-    if (!isPlaying && mp3CurIdx < 0 && curIdx >= 0) { toggleStop(); return; }
+    if (!isPlaying && (curIdx >= 0 || mp3CurIdx >= 0) && out().src) { toggleStop(); return; }
     out().play().catch(()=>{});
     navigator.mediaSession.playbackState = 'playing';
   });
@@ -4619,7 +4743,7 @@ function yieldToOtherApp() {
   if (!isPlaying || userPausedNow()) return;
   yieldedToOther = true;
   toggleStop(); // pause: RESUME button, lock screen shows paused, nothing restarts it
-  document.getElementById('npMeta').textContent = 'Paused: another app is playing · ▶ RESUME';
+  document.getElementById('npMeta').textContent = 'Paused by the car or phone · ▶ RESUME';
   syncKeepAlive();
 }
 
@@ -4733,25 +4857,26 @@ async function rdsStatus(url) {
 
 // Heartbeat: audio 'pause' event fires when iOS interrupts playback
 // Restart immediately if it was not user-initiated
+// v2.79: a pause WRadio didn't make itself (car radio switched off or to another source, phone call,
+// Siri, another app) is now respected: WRadio goes to RESUME and stays quiet until ▶ on the screen,
+// lock screen, CarPlay or steering wheel. Before, it restarted itself after half a second (and the
+// 5 s heartbeat again), so the car could never turn it off.
+// WRadio's own station switches and reconnects also send 'pause' (new src), but they call play() right
+// away, so the element is playing again by the time this check looks.
+let pauseSeenAt = 0;
 onAudible('pause', e => {
-  if (!isPlaying) return; // user stopped it, don't restart
+  if (!isPlaying) return; // user stopped it
   if (e.target.ended) return; // an episode or MP3 reached its end
   if (userPausedNow()) return;
-  bumpDiag('pauses');
-  if (document.hidden) {
-    const now = Date.now();
-    phonePauses.push(now);
-    while (phonePauses.length && now - phonePauses[0] > 60000) phonePauses.shift();
-    if (phonePauses.length >= 2) { phonePauses.length = 0; yieldToOtherApp(); return; }
-  }
-  // Small delay to distinguish CarPlay/system pause from network stall
+  pauseSeenAt = Date.now();
+  const el0 = e.target, src0 = el0.src;
   setTimeout(() => {
     const el = out();
-    if (isPlaying && el.paused && el.src) {
-      console.log('[Pause event] Restarting interrupted audio');
-      el.play().catch(()=>{});
-    }
-  }, 500);
+    if (!isPlaying || el !== el0 || el.src !== src0 || !el.paused || el.ended || reconnectTimer || userPausedNow()) return;
+    bumpDiag('pauses');
+    console.log('[Pause event] Paused by the phone or car: waiting for play');
+    yieldToOtherApp();
+  }, 700);
 });
 
 // iPhone: let Web Audio play even with the ring/silent switch on, like normal media
@@ -5248,7 +5373,7 @@ function setReplay(on) {
   clipSync();
 }
 
-window.addEventListener('load', () => { buildFavs(); syncFavBtn(); buildThemePicker(); renderSongs(); rebuildMine(); renderMine(); renderStats(); if (CB.on) setReplay(true); });
+window.addEventListener('load', () => { buildTimerPresets(); buildFavs(); syncFavBtn(); buildThemePicker(); renderSongs(); rebuildMine(); renderMine(); renderStats(); if (CB.on) setReplay(true); });
 window.addEventListener('load', () => { refreshFeeds(); setInterval(refreshFeeds, FEED_MAX_AGE); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshFeeds(); wxRefresh(); } });
 window.addEventListener('load', () => { wxRefresh(); setInterval(() => { if (!document.hidden) wxRefresh(); }, 20 * 60000); });
