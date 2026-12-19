@@ -72,4 +72,19 @@ for n, name, feed, relay in re.findall(r'\{n:\s*(\d+),\s*name:"([^"]+)",\s*url:"
     print(f"{n:>3} {name[:26]:<26} {r['code']:>4} {r['bytes']//1024:>6} {'yes' if cors else 'no':>4} {'OK ' if ok else 'BAD'} feed -> {ep.group(1) if ep else 'no episode'}")
 if offline:
     print("\nATC feeds offline right now (often temporary): " + ", ".join(offline))
+    # When every feed fails at once it's usually LiveATC changing how it serves streams:
+    # show the redirect hops of one feed with a few header variants so the cause is visible in the log
+    if len(offline) == len([s for s in stations if s[3] == "atc"]):
+        feed = next(s[2] for s in stations if s[3] == "atc")
+        DESK = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+        for label, args in [("page-like", ["-H", f"Origin: {ORIGIN}", "-A", UA]),
+                            ("plain desktop", ["-A", DESK]),
+                            ("liveatc referer", ["-A", DESK, "-e", "https://www.liveatc.net/"])]:
+            out = subprocess.run(["curl", "-sS", "-L", "--max-redirs", "6", "--max-time", "8", "-D", "-", "-o", "/dev/null",
+                                  "-w", "__CODE__%{http_code} __BYTES__%{size_download} __REDIRS__%{num_redirects}"] + args + [feed],
+                                 capture_output=True, text=True, errors="replace")
+            print(f"\n--- every feed failed: hops for {feed} ({label}) ---")
+            for line in (out.stdout + out.stderr).splitlines():
+                if re.match(r"(?i)(http/|location|server|content-type|content-length|set-cookie|cf-|__CODE__|curl)", line.strip()):
+                    print("   " + line.strip()[:200])
 sys.exit(1 if bad else 0)
