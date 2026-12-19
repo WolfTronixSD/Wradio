@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- v2.80: no Referer on any request. LiveATC refuses streams asked for from another site (Safari plays them, WRadio did not) -->
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +17,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>WRadio v2.79</title>
+<title>WRadio v2.80</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
@@ -574,7 +576,7 @@ body.viz-full #vizOverlay{display:block}
   <div class="header-top">
     <!-- Left: branding + date -->
     <div style="display:flex;flex-direction:column;gap:3px">
-      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.79</span></div>
+      <div class="logo">&#9632; WRADIO <span style="font-size:0.65em;color:var(--muted);letter-spacing:1px">v2.80</span></div>
       <div id="dateDisplay" style="font-family:var(--mono);font-size:0.72em;color:var(--muted);letter-spacing:2px"></div>
     </div>
     <!-- Center: signal bars -->
@@ -831,7 +833,7 @@ body.viz-full #vizOverlay{display:block}
     <div style="font-family:var(--mono);font-size:0.7em;color:var(--text);line-height:2em">
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">VERSION</span>
-        <span style="color:var(--accent)">v2.79 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T22:51:00Z">2026-12-08</span></span>
+        <span style="color:var(--accent)">v2.80 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-19T02:10:00Z">2026-12-18</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
         <span style="color:var(--muted)">AUTHOR</span>
@@ -847,6 +849,12 @@ body.viz-full #vizOverlay{display:block}
   <div class="card">
     <div class="card-title">CHANGELOG</div>
     <div style="font-family:var(--mono);font-size:0.65em;line-height:1.9em">
+
+      <div style="color:var(--accent);margin-top:4px">v2.80 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-19T02:10:00Z">2026-12-18</span></div>
+      <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
+        ✈ ATC feeds play again: WRadio no longer tells LiveATC which site is asking (it now refuses streams for other sites)<br>
+        🧭 If an ATC feed still won't start, a button opens it straight in Safari
+      </div>
 
       <div style="color:var(--accent);margin-top:4px">v2.79 <span style="color:var(--muted);font-size:0.85em" data-at="2026-12-08T22:51:00Z">2026-12-08</span></div>
       <div style="color:var(--muted);padding-left:10px;border-left:2px solid var(--border)">
@@ -1316,11 +1324,13 @@ body.viz-full #vizOverlay{display:block}
 <script>
 // ============================================================
 //  WolfTronix Radio Player
-//  Version : v2.79  (2026-12-08)
+//  Version : v2.80  (2026-12-18)
 //  Author  : WolfTronixSD
 //  Hosted  : https://wolftronixsd.github.io/Wradio/
 //
 //  Changelog:
+//  v2.80 - <meta name="referrer" content="no-referrer">: LiveATC stopped serving streams that carry a foreign Referer
+//          (feed played in Safari, not in WRadio). atcFallback() shows an "Open in Safari" link when an ATC feed won't start.
 //  v2.79 - Outside pause (car off, call, Siri) -> yieldToOtherApp after 700 ms check, heartbeat waits 3 s after a pause;
 //          kitchen timer presets (TIMER_PRESETS, wradio_timer) + ringer WAV (silence + 5 min chimes, timerWavUrl) played
 //          while no radio plays so iOS rings it with the page frozen; timerSoundSync hands over with the radio
@@ -2183,7 +2193,7 @@ function play(station, feedReady) {
   }).catch((e) => {
     console.warn('[play] Failed:', e.message);
     if (routed && curIdx === STATIONS.indexOf(station)) { toDirectNow(); return; }
-    document.getElementById('npMeta').textContent = 'Tap to retry';
+    if (!atcFallback(station)) document.getElementById('npMeta').textContent = 'Tap to retry';
     isPlaying = false;
   });
 }
@@ -4095,6 +4105,18 @@ function showDiag() {
   el.style.display = el.textContent ? '' : 'none';
 }
 
+// v2.80: an ATC feed that won't start gets a link that opens it on its own (Safari plays LiveATC directly)
+function atcFallback(st) {
+  if (!st || st.cat !== 'atc') return false;
+  const m = document.getElementById('npMeta');
+  m.textContent = '';
+  const a = document.createElement('a');
+  a.href = st.url; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = 'Won\u2019t start? Open in Safari \u2197';
+  a.style.cssText = 'color:var(--accent);text-decoration:underline';
+  m.appendChild(a);
+  return true;
+}
 function hardReconnect(reason) {
   if (curIdx < 0 || !isPlaying) return;
   // v2.66: the sturdy stream never got going (no error, just silence, as seen with SomaFM):
@@ -4107,6 +4129,7 @@ function hardReconnect(reason) {
   bumpDiag('restarts');
   if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
   document.getElementById('npMeta').textContent = reason + '...';
+  if (!diag.started && diag.restarts >= 2) atcFallback(STATIONS[curIdx]);
   document.getElementById('sigbars').classList.remove('active');
   reconnectTimer = setTimeout(() => {
     reconnectTimer = null;
